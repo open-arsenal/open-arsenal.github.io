@@ -1,0 +1,22 @@
+---
+interface Props {
+  size?: number | string;
+  class?: string;
+  stroke?: string;
+}
+const { size = 32, class: className, stroke = "currentColor" } = Astro.props;
+---
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke={stroke}
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+>
+  <path d="M12 19V5"></path>
+  <path d="m5 12 7-7 7 7"></path>
+</svg>

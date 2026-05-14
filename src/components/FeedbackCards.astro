@@ -1,0 +1,115 @@
+---
+import MailIcon from "./graphics/MailIcon.astro";
+import GitLabIcon from "./graphics/GitLabIcon.astro";
+import GitHubIcon from "./graphics/GitHubIcon.astro";
+
+import Card from "./Card.astro";
+
+export interface Props {
+  email: string;
+  gitlab: string;
+  github: string;
+}
+const { email, gitlab, github } = Astro.props;
+---
+<div class="feedback-container">
+  <Card href={email} className="email-card">
+    <MailIcon stroke="var(--accent)" />
+    <h3 class="email-title">Official Email</h3>
+    <span class="email-desc">Reach out directly to the official Air Force program office email inbox.</span>
+  </Card>
+
+  <div class="social-grid">
+    <Card 
+      href={gitlab} 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      className="social-card"
+    >
+      <div class="social-badge">Experimental</div>
+      <GitLabIcon size={48} />
+      <h3 class="social-title">GitLab</h3>
+      <span class="social-desc">Open Issues, Merge Requests, or join the architecture Discussions on GitLab.</span>
+    </Card>
+    
+    <Card 
+      href={github} 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      className="social-card"
+    >
+      <div class="social-badge">Experimental</div>
+      <GitHubIcon size={48} />
+      <h3 class="social-title">GitHub</h3>
+      <span class="social-desc">Open Issues, Pull Requests, or join the community on GitHub.</span>
+    </Card>
+  </div>
+</div>
+
+<style>
+  .feedback-container {
+    margin-top: 3rem;
+  }
+  .email-card {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding: 4rem 2rem;
+    margin-bottom: 2rem;
+    background: rgba(88, 166, 255, 0.05);
+    border: 1px solid rgba(88, 166, 255, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .email-title {
+    margin: 0;
+    color: var(--text-heading);
+    font-size: 2rem;
+    text-shadow: none;
+  }
+  .email-desc {
+    color: var(--accent);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    max-width: 600px;
+  }
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+  .social-card {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding: 3rem 2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .social-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--btn-secondary-bg);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: -0.5rem;
+  }
+  .social-title {
+    margin: 0;
+    color: var(--text-heading);
+    font-size: 1.5rem;
+    text-shadow: none;
+  }
+  .social-desc {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+</style>

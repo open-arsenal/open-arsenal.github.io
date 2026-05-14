@@ -1,0 +1,92 @@
+---
+title: Platforms
+subtitle: Open Architectures and Standards
+github_link: "https://github.com/open-arsenal/ams-gra"
+gitlab_link: "https://gitlab.com/open-arsenal/ams-gra"
+---
+import NoticeBanner from "../../components/NoticeBanner.astro";
+import ContentSection from "../../components/ContentSection.astro";
+import InfoRow from "../../components/InfoRow.astro";
+import EvolutionDiagram from "../../components/graphics/EvolutionDiagram.astro";
+import PhilosophyDiagram from "../../components/graphics/PhilosophyDiagram.astro";
+import SectionCard from "../../components/SectionCard.astro";
+
+<SectionCard id="ams-gra">
+  <div class="section-intro">
+    <InfoRow standalone>
+      <h2 slot="title">Agile Mission Suite Government Reference Architecture (AMS GRA)</h2>
+
+      The **Agile Mission Suite Government Reference Architecture (AMS GRA)** is the premier government-led architecture for next-generation mission systems. It provides the design guidance to ensure that mission suites are truly modular, vendor-agnostic, and rapidly upgradable.
+
+      By defining clear, high-speed interfaces between hardware and software, AMS GRA enables the "App Store" model for mission—allowing for rapid fielding of novel capabilities at the speed of software.
+
+      Open Mission Systems (OMS) example training software is available, (see [Ghost Detector](https://gitlab.com/open-arsenal/oms/ghost-detector)). AMS GRA example software will be available late May 2026.
+
+      <NoticeBanner type="feedback" link="/feedback" linkText="Visit our Feedback Page">
+        As the primary architecture for the mission systems ecosystem, community input for AMS GRA is vital. Please visit our feedback page to submit gaps or requests.
+      </NoticeBanner>
+    </InfoRow>
+  </div>
+
+  <div class="section-pillars">
+    <div class="pillar">
+      <div class="pillar-content">
+        <h3>Evolution of Mission Systems</h3>
+        <p>
+          Modern mission systems are evolving from hardware-defined, software-enabled architectures to **software-defined, hardware-enabled ecosystems**. By decoupling software from hardware, we empower programs to inject new capabilities without waiting for intensive hardware refresh cycles.
+        </p>
+      </div>
+      <div class="pillar-graphic">
+        <EvolutionDiagram />
+      </div>
+    </div>
+
+    <div class="pillar reverse">
+      <div class="pillar-content">
+        <h3>Strategic Architectural Philosophy</h3>
+        <p>
+          Just as smartphones leverage standard API abstraction layers to sustain a vibrant application ecosystem, we adapt that same philosophy to military standards. This open pipeline allows commercial and non-traditional vendors to seamlessly deliver innovative solutions into previously closed weapon systems.
+        </p>
+        <ul class="pillar-list">
+          <li><strong>Standardize</strong> hardware interfaces natively</li>
+          <li><strong>Define</strong> message formats centrally</li>
+          <li><strong>Enable</strong> plug-and-play integration routinely</li>
+        </ul>
+      </div>
+      <div class="pillar-graphic">
+        <PhilosophyDiagram />
+      </div>
+    </div>
+  </div>
+</SectionCard>
+
+<ContentSection id="legacy">
+  <div class="legacy-header">
+    <h2>Historical Standards</h2>
+    <p class="legacy-intro">
+      AMS GRA was built upon the foundations of several precursor standards that have now been incorporated into the core architecture.
+    </p>
+  </div>
+
+  <div class="standards-grid">
+    <div id="oms" class="standard-card">
+      <h3>Open Mission Systems</h3>
+      <p>
+        The **Open Mission Systems (OMS)** standard unlocks mission-level interoperability. It creates a standard abstraction layer to enable the integration of modular components—called Units of Replaceability (UoRs)—such as hardware subsystems and software services into mission packages.
+      </p>
+      <p>
+        The OMS Definition & Documentation (D&D) is available on our [GitLab](https://gitlab.com/open-arsenal/oms) and [GitHub](https://github.com/open-arsenal/oms) sites.
+      </p>
+    </div>
+
+    <div id="bi" class="standard-card">
+      <h3>Big Iron</h3>
+      <p>
+        **Big Iron (BI)** provides a high-performance software framework for electromagnetic spectrum operations. It provides the modern software framework needed for advanced signal processing and real-time algorithm execution.
+      </p>
+      <p>
+        Big Iron 4.0 was the last release of the Big Iron framework. That version was incorporated into and superseded by AMS GRA.
+      </p>
+    </div>
+  </div>
+</ContentSection>

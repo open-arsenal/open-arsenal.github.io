@@ -1,0 +1,84 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/prometheus-theme.css";
+
+import PageToc from "../components/PageToc.astro";
+import FAQ from "../components/FAQ.astro";
+import Timeline from "../components/Timeline.astro";
+import StepGrid from "../components/StepGrid.astro";
+import PrometheusHero from "../components/PrometheusHero.astro";
+import PrometheusNotice from "../components/PrometheusNotice.astro";
+import PrometheusWhatIsIt from "../components/PrometheusWhatIsIt.astro";
+import PrometheusHooks from "../components/PrometheusHooks.astro";
+import PrometheusGetStarted from "../components/PrometheusGetStarted.astro";
+import SectionDivider from "../components/SectionDivider.astro";
+
+import { 
+  faqs, 
+  timelineTrials, 
+  participantsIntro, 
+  participantSteps 
+} from "../data/prometheus";
+
+const title = "Prometheus Flame";
+const description =
+  "Accelerating the delivery of open, modular autonomy and mission systems through rapid fly-offs and standards-based competition.";
+
+const tocLinks = [
+  { href: "#top", label: "OVERVIEW" },
+  { href: "#what-is-it", label: "WHAT IS IT?" },
+  { href: "#hooks", label: "IS THIS FOR YOU?" },
+  { href: "#timeline", label: "TIMELINE" },
+  { href: "#faq", label: "FAQ" },
+  { href: "#get-started", label: "GET STARTED" },
+];
+---
+
+
+<Layout title={title} description={description}>
+  <PageToc links={tocLinks} />
+
+
+  <PrometheusHero />
+  <PrometheusNotice />
+
+  <PrometheusWhatIsIt />
+
+  <PrometheusHooks />
+
+  <!-- Program Timeline -->
+  <Timeline 
+    items={timelineTrials} 
+    theme="prometheus"
+    title="Program Timeline" 
+    subtitle="A rapid path from solution to mission-ready capability."
+    id="timeline"
+  />
+
+
+  <!-- FAQ Section -->
+  <FAQ 
+    items={faqs} 
+    theme="prometheus"
+    subtitle="Details on eligibility, evaluation, and participation in the Prometheus Flame challenge."
+  />
+
+
+  <SectionDivider />
+
+  <!-- Get Started Section -->
+  <PrometheusGetStarted />
+
+  <!-- Participants Section -->
+  <StepGrid 
+    steps={participantSteps} 
+    title="PARTICIPANTS" 
+    intro={participantsIntro}
+    accentColor="var(--pf-accent)"
+  />
+
+</Layout>
+
+<style>
+</style>
+

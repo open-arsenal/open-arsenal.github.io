@@ -1,0 +1,115 @@
+---
+---
+<div class="graphic-container">
+  <svg viewBox="0 0 400 550" class="graphic-svg">
+    
+    <!-- Top Text -->
+    <text x="200" y="35" text-anchor="middle" fill="var(--text-main)" font-size="15" font-weight="600" letter-spacing="1">Common Machine-to-Machine</text>
+    <text x="200" y="55" text-anchor="middle" fill="var(--text-main)" font-size="15" font-weight="600" letter-spacing="1">Message Formats</text>
+    
+    <text x="200" y="90" text-anchor="middle" fill="#58a6ff" font-size="11" font-weight="700" letter-spacing="2">UCI MESSAGING ARCHITECTURE</text>
+
+    <!-- Central Vertical Bus -->
+    <rect x="196" y="100" width="8" height="270" rx="4" fill="var(--accent)" fill-opacity="0.8"></rect>
+
+    <!-- Connections to L/R Nodes -->
+    <path d="M196 170 L170 170" stroke="rgba(88, 166, 255, 0.4)" stroke-width="2" />
+    <path d="M204 170 L230 170" stroke="rgba(88, 166, 255, 0.4)" stroke-width="2" />
+    
+    <path d="M196 290 L170 290" stroke="rgba(88, 166, 255, 0.4)" stroke-width="2" />
+    <path d="M204 290 L230 290" stroke="rgba(88, 166, 255, 0.4)" stroke-width="2" />
+
+    <!-- 1: Maritime (Left) -->
+    <g transform="translate(40, 130)">
+      <rect width="130" height="80" rx="8" fill="rgba(88, 166, 255, 0.1)" stroke="var(--accent)" stroke-width="1.5"></rect>
+      <g transform="translate(25, -2)">
+        <path d="M40 45V20M27 33H17a20 20 0 0 0 46 0H53" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="40" cy="18" r="2.5" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <path d="M35 24h10" stroke="var(--accent)" stroke-width="2"/>
+      </g>
+      <text x="65" y="70" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700" letter-spacing="1">MARITIME</text>
+    </g>
+
+    <!-- 2: Land (Right) -->
+    <g transform="translate(230, 130)">
+      <rect width="130" height="80" rx="8" fill="rgba(88, 166, 255, 0.1)" stroke="var(--accent)" stroke-width="1.5"></rect>
+      <g transform="translate(25, 4)">
+        <circle cx="40" cy="30" r="16" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="40" cy="30" r="4" fill="var(--accent)"/>
+        <path d="M40 6v8m0 32v8m24-24h-8M16 30H8" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <text x="65" y="70" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700" letter-spacing="1">LAND</text>
+    </g>
+
+    <!-- 3: Air (Left) -->
+    <g transform="translate(40, 250)">
+      <rect width="130" height="80" rx="8" fill="rgba(88, 166, 255, 0.1)" stroke="var(--accent)" stroke-width="1.5"></rect>
+      <g transform="translate(25, 4)">
+        <path d="M52 14L20 25l12 5 5 12 15-28z" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M32 30l20-16" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      </g>
+      <text x="65" y="70" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700" letter-spacing="1">AIR</text>
+    </g>
+
+    <!-- 4: Space (Right) -->
+    <g transform="translate(230, 250)">
+      <rect width="130" height="80" rx="8" fill="rgba(88, 166, 255, 0.1)" stroke="var(--accent)" stroke-width="1.5"></rect>
+      <g transform="translate(25, 4)">
+        <circle cx="40" cy="30" r="16" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <ellipse cx="40" cy="30" rx="16" ry="6" fill="none" stroke="var(--accent)" stroke-width="2" transform="rotate(-25 40 30)"/>
+        <ellipse cx="40" cy="30" rx="6" ry="16" fill="none" stroke="var(--accent)" stroke-width="2" transform="rotate(-25 40 30)"/>
+      </g>
+      <text x="65" y="70" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700" letter-spacing="1">SPACE</text>
+    </g>
+
+    <!-- 5: Cyber (Center Bottom) -->
+    <!-- The bus enters the top of Cyber at y=370 -->
+    <g transform="translate(135, 370)">
+      <rect width="130" height="80" rx="8" fill="rgba(88, 166, 255, 0.1)" stroke="var(--accent)" stroke-width="1.5"></rect>
+      <g transform="translate(25, 6)">
+        <path d="M40 12L24 19v10c0 9 16 17 16 17s16-8 16-17V19L40 12z" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M40 12v34" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2,2"/>
+        <path d="M24 23h32" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2,2"/>
+      </g>
+      <text x="65" y="70" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700" letter-spacing="1">CYBER</text>
+    </g>
+
+    <!-- Connection from Cyber down to Kill Chain -->
+    <path d="M200 450 L200 480" stroke="var(--accent)" stroke-width="2" />
+    <circle cx="200" cy="480" r="4" fill="var(--accent)"/>
+
+    <!-- Bottom Text -->
+    <text x="200" y="505" text-anchor="middle" fill="var(--text-muted)" font-size="14" font-weight="500">Compose Kill-Chain Effects</text>
+    <text x="200" y="525" text-anchor="middle" fill="var(--text-muted)" font-size="14" font-weight="500">Across Platforms &amp; Domains</text>
+  </svg>
+</div>
+
+<style>
+  .graphic-container {
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    padding: 2.5rem 1.5rem;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.6s ease;
+  }
+  
+  .graphic-container:hover {
+    transform: scale(1.02);
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5);
+    border-color: rgba(88, 166, 255, 0.3);
+  }
+
+  .graphic-svg {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+  }
+</style>

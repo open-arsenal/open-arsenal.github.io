@@ -1,0 +1,22 @@
+---
+interface Props {
+  size?: number | string;
+  class?: string;
+  style?: string;
+}
+const { size = 16, class: className, style } = Astro.props;
+---
+<svg 
+  width={size} 
+  height={size} 
+  viewBox="0 0 24 24" 
+  fill="none" 
+  stroke="currentColor" 
+  stroke-width="2" 
+  stroke-linecap="round" 
+  stroke-linejoin="round" 
+  class={className}
+  style={style}
+>
+  <polyline points="6 9 12 15 18 9" />
+</svg>

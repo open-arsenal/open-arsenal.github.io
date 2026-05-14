@@ -1,0 +1,165 @@
+---
+import { Image } from "astro:assets";
+import { getImagePath, getAssetPath } from "../utils/paths";
+import type { SectionContent as Feature } from "../types";
+
+import Button from "./Button.astro";
+
+import Card from "./Card.astro";
+
+interface Props {
+  features: Feature[];
+}
+
+const { features } = Astro.props;
+---
+
+<div class="feature-grid">
+  {features.map((feature) => {
+    return (
+      <Card href={getAssetPath(feature.url)} className="feature-card-wrapper">
+        <!-- Top Image Section -->
+        <div class="image-section">
+          <Image 
+            class="bg-img" 
+            src={getImagePath(feature.image_path)} 
+            alt={feature.alt || feature.title} 
+            width={600}
+            height={400}
+          />
+          <div class="image-overlay"></div>
+          
+          <!-- Main Title centered dynamically over the image -->
+          <h3 class="overlay-title">{feature.title}</h3>
+        </div>
+        
+        <!-- Bottom Content Section entirely below image -->
+        <div class="card-content">
+          <p class="description-text">{feature.excerpt}</p>
+          {feature.btn_label && (
+            <div class="btn-container">
+              <Button variant="primary" className="feature-btn">
+                {feature.btn_label}
+              </Button>
+            </div>
+          )}
+        </div>
+      </Card>
+    )
+  })}
+</div>
+
+<style>
+  .feature-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 1rem auto;
+    width: 100%;
+    max-width: 1700px; /* Allow it to breathe a bit more than the standard 1600 container */
+  }
+
+  .feature-card-wrapper {
+    position: relative;
+    cursor: pointer;
+    width: 100%;
+    overflow: hidden;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 440px;
+    background: var(--card-bg);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-decoration: none; /* In case it becomes a link */
+  }
+
+  /* Medium screens: 3 on top row, 2 centered on bottom row */
+  @media (min-width: 900px) {
+    .feature-card-wrapper {
+      width: calc(33.333% - 1rem);
+    }
+  }
+
+  /* Large screens: All 5 in one row */
+  @media (min-width: 1400px) {
+    .feature-grid {
+       gap: 1rem;
+    }
+    .feature-card-wrapper {
+      width: calc(20% - 0.8rem);
+    }
+  }
+
+  .card:hover {
+    transform: translateY(-12px) scale(1.02);
+  }
+
+  .image-section {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    flex: none; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 0;
+  }
+  .card:hover .bg-img {
+    transform: scale(1.1);
+  }
+  .image-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--banner-overlay);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .overlay-title {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-align: center;
+    padding: 0 1.5rem;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.9), 0 2px 4px rgba(0,0,0,0.8);
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+  .card-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    border-top: 1px solid var(--card-border);
+    background: var(--section-card-bg);
+  }
+  .description-text {
+    margin-bottom: 2rem;
+    color: var(--text-main);
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* Ensure the button still looks like it's being hovered when the card is hovered */
+  .feature-card-wrapper:hover .btn-primary {
+    background: var(--accent-hover);
+    color: var(--btn-primary-text);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import GitHubIcon from "./graphics/GitHubIcon.astro";
+import GitLabIcon from "./graphics/GitLabIcon.astro";
+
+import Button from "./Button.astro";
+
+interface Props {
+  type: "github" | "gitlab";
+  url?: string;
+  status?: string;
+  class?: string;
+}
+
+const { type, url, status, class: className } = Astro.props;
+
+const Icon = type === "github" ? GitHubIcon : GitLabIcon;
+const labelPrefix = type === "github" ? "GitHub" : "GitLab";
+
+const variant = type === "gitlab" ? "primary" : "secondary";
+---
+
+<Button 
+  href={url} 
+  variant={variant} 
+  disabled={!url} 
+  className={className}
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <Icon />
+  {url ? `View on ${labelPrefix}` : `${labelPrefix}${status ? ` (${status})` : ""}`}
+</Button>

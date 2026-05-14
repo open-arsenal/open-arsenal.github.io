@@ -1,0 +1,101 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'>, HTMLAttributes<'button'> {
+  href?: string;
+  variant?: 'primary' | 'secondary';
+  disabled?: boolean;
+  className?: string;
+  id?: string;
+}
+
+const { href, variant = 'primary', disabled = false, className = "", id, ...rest } = Astro.props;
+
+const classes = [
+  'btn',
+  variant === 'primary' ? 'btn-primary' : 'btn-secondary',
+  disabled ? 'btn-disabled' : '',
+  className
+].filter(Boolean).join(' ');
+
+const Element = href && !disabled ? 'a' : 'button';
+---
+
+<Element 
+  href={disabled ? undefined : href} 
+  class={classes} 
+  id={id} 
+  disabled={disabled && !href}
+  {...rest}
+>
+  <slot />
+</Element>
+
+<style is:global>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--btn-primary-text);
+    border: 1px solid var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--btn-primary-text);
+    transform: translateY(-2px);
+  }
+
+  .btn-disabled {
+    background: rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+    cursor: not-allowed;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    opacity: 0.6;
+  }
+
+  [data-theme="light"] .btn-disabled {
+    color: #000000;
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    opacity: 1;
+  }
+
+  .btn-disabled:hover {
+    color: #ffffff;
+  }
+
+  [data-theme="light"] .btn-disabled:hover {
+    color: #000000;
+  }
+
+  .btn-secondary {
+    background: var(--btn-secondary-bg);
+    color: var(--text-heading);
+    border-color: var(--btn-secondary-border);
+    backdrop-filter: blur(8px);
+  }
+
+  .btn-secondary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--btn-primary-text);
+    transform: translateY(-2px);
+  }
+</style>
+
+

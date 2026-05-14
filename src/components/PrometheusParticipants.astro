@@ -1,0 +1,132 @@
+---
+// src/components/PrometheusParticipants.astro
+import { participantsIntro, participantSteps } from "../data/prometheus";
+---
+
+<section class="participants-section">
+  <div class="container">
+    <div class="participants-header">
+      <h2 class="participants-title">PARTICIPANTS</h2>
+      <div class="participants-intro">
+        <p>{participantsIntro}</p>
+      </div>
+    </div>
+
+    <div class="participants-grid">
+      {
+        participantSteps.map((step) => (
+          <div class="participant-card">
+            <div class="step-number">{step.number}</div>
+            <h3 class="step-title">{step.title}</h3>
+            <p class="step-description" set:html={step.description} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .participants-section {
+    padding: 2rem 0 8rem 0;
+    position: relative;
+    z-index: 10;
+  }
+
+  .participants-header {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: flex-start;
+    margin-bottom: 4rem;
+  }
+
+  .participants-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--pf-text);
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .participants-intro {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--pf-text-secondary);
+  }
+
+  .participants-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .participant-card {
+    background: var(--pf-card-bg);
+    border: 1px solid var(--pf-card-border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .participant-card:hover {
+    border-color: var(--pf-accent-a50);
+    background: var(--pf-card-hover-bg);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .step-number {
+    width: 44px;
+    height: 44px;
+    background: radial-gradient(
+      circle at center,
+      var(--pf-accent-warm),
+      var(--pf-accent)
+    );
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-weight: 900;
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 0 15px var(--pf-accent-a40);
+  }
+
+  .step-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--pf-text);
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .step-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--pf-text-muted);
+    margin: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .participants-header {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .participants-title {
+      font-size: 2.75rem;
+    }
+
+    .participants-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

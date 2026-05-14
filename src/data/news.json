@@ -1,0 +1,87 @@
+[
+  {
+    "category": "autonomy",
+    "title": "With an Eye To CCA Increment 2, Talon IQ Conducts Test Flight",
+    "url": "https://www.aviationtoday.com/2026/04/02/with-an-eye-to-cca-increment-2-talon-iq-conducts-test-flight/",
+    "date": "April 2, 2026",
+    "periodical": "Aviation Tech Today",
+    "periodicalUrl": "https://www.aviationtoday.com/",
+    "imageUrl": "/images/news-talon-iq.jpg",
+    "imageAlt": "Talon IQ drone during a mission autonomy flight",
+    "tags": ["Northrop Grumman", "Talon IQ", "Shield AI", "Hivemind", "CCA"],
+    "summary": [
+      "A 'Talon IQ' Model 437 aircraft by Northrop Grumman has flown a mission autonomy test flight using Shield AI's Hivemind software.",
+      "The aircraft successfully executed combat air patrol and target engagement maneuvers before seamlessly swapping back to Northrop's Prism software.",
+      "Demonstrated Talon IQ's 'plug-and-play' design hosting third-party AI platforms in compliance with U.S. Government Reference Architectures.",
+      "The Northrop Grumman YFQ-48A Talon is the third CCA prototype to gain an Air Force designation."
+    ]
+  },
+  {
+    "category": "autonomy",
+    "title": "USAF Validates Open Architecture, Expands CCA Ecosystem",
+    "url": "https://www.af.mil/News/Article-Display/Article/4405471/air-force-validates-open-architecture-expands-collaborative-combat-aircraft-eco/",
+    "date": "February 18, 2026",
+    "periodical": "U.S. Air Force",
+    "periodicalUrl": "https://www.af.mil/",
+    "imageUrl": "/images/news-usaf-agra.avif",
+    "imageAlt": "Air Force validates A-GRA open architecture for CCA program",
+    "tags": ["A-GRA", "CCA", "Open Architecture"],
+    "summary": [
+      "First official government validation of the Autonomy-Government Reference Architecture (A-GRA).",
+      "A-GRA allows any compliant mission autonomy software to plug into any compliant CCA airframe.",
+      "Establishes a competitive ecosystem separating airframe procurement from autonomy software acquisition."
+    ]
+  },
+  {
+    "category": "autonomy",
+    "title": "CCA's AI Pilots Step into the Spotlight",
+    "url": "https://www.airandspaceforces.com/cca-ai-pilots-spotlight/",
+    "date": "March 9, 2026",
+    "periodical": "Air & Space Forces Magazine",
+    "periodicalUrl": "https://www.airandspaceforces.com/",
+    "imageUrl": "/images/news-ai-pilots.jpg",
+    "imageAlt": "CCA AI pilot software – courtesy Air & Space Forces Magazine",
+    "tags": ["Shield AI", "Hivemind", "Collins Sidekick", "AI Pilot"],
+    "summary": [
+      "Five companies are competing on CCA autonomy software—only Collins (Sidekick) and Shield AI (Hivemind) have been publicly named.",
+      "Sidekick and Hivemind have both successfully flown aircraft from both General Atomics and Anduril prototypes.",
+      "The Air Force will make two separate down-select decisions: one for the airframe, one for the AI pilot software.",
+      "A-GRA is the key enabler—AI pilots can be updated independently of the aircraft's safety-critical flight software."
+    ]
+  },
+  {
+    "category": "autonomy",
+    "title": "Anduril CCA Switches AI Pilots Midflight",
+    "url": "https://www.airandspaceforces.com/anduril-cca-switches-ai-pilots-midflight/",
+    "date": "February 25, 2026",
+    "periodical": "Air & Space Forces Magazine",
+    "periodicalUrl": "https://www.airandspaceforces.com/",
+    "imageUrl": "/images/news-anduril-fury.jpg",
+    "imageAlt": "YFQ-44A Fury undergoing weapons integration testing – U.S. Air Force / DVIDS photo, public domain",
+    "tags": ["Anduril", "YFQ-44A Fury", "Shield AI", "Hivemind", "Lattice"],
+    "summary": [
+      "Anduril's YFQ-44A *Fury* flew under Shield AI's Hivemind software then hot-swapped to Anduril's Lattice MA—all in a single flight.",
+      "Demonstrates A-GRA's 'plug-and-play' architecture working in a real operational flight scenario.",
+      "Col Helfrich: 'The autonomy GRA has proven out that we're able to make changes very quickly.'",
+      "The Air Force plans to make a production decision for CCA Increment 1 aircraft and autonomy software in 2026."
+    ]
+  },
+  {
+    "category": "autonomy",
+    "title": "GA-ASI Achieves New Milestone With Semi-Autonomous CCA Flight",
+    "url": "https://www.ga-asi.com/ga-asi-achieves-new-milestone-with-semi-autonomous-cca-flight",
+    "date": "February 12, 2026",
+    "periodical": "General Atomics ASI",
+    "periodicalUrl": "https://www.ga-asi.com/",
+    "imageUrl": "/images/news-ga-asi-dark-merlin.jpg",
+    "imageAlt": "GA-ASI achieves new milestone with semi-autonomous CCA flight – courtesy GA-ASI",
+    "tags": ["GA-ASI", "YFQ-42A Dark Merlin", "Collins Sidekick"],
+    "summary": [
+      "GA-ASI successfully integrated Collins Aerospace's *Sidekick* autonomy into the YFQ-42A *Dark Merlin* via A-GRA.",
+      "A human autonomy operator on the ground issued commands directly to the YFQ-42A, which executed them for over four hours.",
+      "Validates A-GRA's 'robust and reliable data exchange' between third-party autonomy software and the aircraft's mission systems.",
+      "GA-ASI's broader Gambit Series concept applies a common chassis to multiple mission variants, enabling rapid pivots."
+    ]
+  }
+]
+

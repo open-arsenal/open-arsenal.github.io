@@ -1,0 +1,96 @@
+---
+import AlertTriangleIcon from "./graphics/AlertTriangleIcon.astro";
+---
+
+<div class="prometheus-notice">
+  <div class="container">
+    <div class="notice-inner">
+      <div class="notice-icon">
+        <AlertTriangleIcon />
+      </div>
+      <p class="notice-text">
+        <strong>DRAFT CONTENT:</strong> This website represents the government's current
+        intent for the Prometheus Flame challenge. All materials are in draft form
+        and subject to change. We welcome
+        <a href="mailto:aflcmc.open-source.challenge@us.af.mil">feedback</a>.
+        Please reference the <a href="#timeline">official sam.gov postings</a> for
+        the <i><b><u>only</u></b></i> authoritative source of truth on a solicitation!
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .prometheus-notice {
+    background: var(--pf-accent-a05);
+    border-top: 1px solid var(--pf-card-border);
+    border-bottom: 1px solid var(--pf-card-border);
+    padding: 1rem 0;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(8px);
+  }
+
+  .notice-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .notice-icon {
+    flex-shrink: 0;
+    color: var(--pf-accent);
+    display: flex;
+    align-items: center;
+    width: 20px;
+    height: 20px;
+  }
+
+  .notice-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--pf-text-secondary);
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .notice-text strong {
+    color: var(--pf-accent);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .notice-text a {
+    color: var(--pf-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--pf-accent-a40);
+    font-weight: 700;
+    transition: all 0.3s ease;
+  }
+
+  .notice-text a:hover {
+    color: var(--pf-text);
+    text-decoration-color: var(--pf-accent);
+  }
+
+  @media (max-width: 768px) {
+    .notice-inner {
+      flex-direction: row;
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .notice-inner {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.5rem;
+    }
+  }
+</style>

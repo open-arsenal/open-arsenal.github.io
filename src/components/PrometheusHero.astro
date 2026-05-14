@@ -1,0 +1,395 @@
+---
+import FlameIcon from "./graphics/FlameIcon.astro";
+import { getAssetPath } from "../utils/paths";
+---
+
+<div id="top" class="prometheus-hero-container">
+  <!-- Background Video -->
+  <video autoplay muted loop playsinline class="hero-video">
+    <source src={getAssetPath("videos/prometheus-flame-hero.mp4")} type="video/mp4" />
+  </video>
+
+  <!-- Overlay for contrast -->
+  <div class="hero-overlay"></div>
+
+  <!-- Floating Embers -->
+  <div class="embers-container">
+    {
+      Array.from({ length: 25 }).map((_, i) => (
+        <div
+          class={`ember ember-${i}`}
+          style={`--delay: ${Math.random() * 5}s; --left: ${Math.random() * 100}%; --size: ${Math.random() * 4 + 2}px;`}
+        />
+      ))
+    }
+  </div>
+
+  <div class="hero-content container">
+    <div class="hero-main-layout">
+      <div class="hero-text-side">
+        <div class="program-branding">
+          <div class="flame-icon">
+            <FlameIcon size={32} />
+          </div>
+          <h2 class="program-name-top">PROMETHEUS FLAME</h2>
+        </div>
+
+        <h1 class="hero-title">
+          Ignite the <span class="gradient-text">open</span> ecosystem
+        </h1>
+
+        <p class="hero-description">
+          Accelerating mission systems and autonomy through 3-month competition
+          cycles and fly-off trials, with <b>prize awards</b> and <b
+            >follow-on Other Transaction Authority (OTA) agreements</b
+          >.
+        </p>
+      </div>
+    </div>
+
+    <!-- Program Snapshot Widget -->
+    <div class="snapshot-widget">
+      <div class="snapshot-item">
+        <div class="snapshot-label">LAUNCH</div>
+        <div class="snapshot-value">1 JUNE 2026</div>
+      </div>
+      <div class="snapshot-item">
+        <div class="snapshot-label">CHALLENGE TRIALS</div>
+        <div class="snapshot-value highlight">4+</div>
+      </div>
+      <div class="snapshot-item">
+        <div class="snapshot-label">FREQUENCY</div>
+        <div class="snapshot-value">EVERY 3 MONTHS</div>
+      </div>
+      <div class="snapshot-item">
+        <div class="snapshot-label">FUNDING</div>
+        <div class="snapshot-value">TBD (>$10M)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .prometheus-hero-container {
+    position: relative;
+    min-height: 80vh;
+    width: 100%;
+    overflow: visible; /* Changed from hidden to allow sticky navigation */
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-color);
+  }
+
+  :global([data-theme="light"]) .prometheus-hero-container {
+    background: #ffffff;
+  }
+
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    object-fit: cover;
+    opacity: 0.6;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.8) 0%,
+      rgba(0, 0, 0, 0.6) 50%,
+      rgba(0, 0, 0, 0.9) 100%
+    );
+    z-index: 1;
+  }
+
+  :global([data-theme="light"]) .hero-overlay {
+    background: rgba(255, 255, 255, 0);
+    opacity: 0;
+  }
+
+  :global([data-theme="light"]) .hero-video {
+    opacity: 0.4;
+    filter: grayscale(0.5) brightness(1.2);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .hero-main-layout {
+    display: block;
+    max-width: 900px;
+  }
+
+  /* Text Side Styles */
+  .program-branding {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    animation: fade-in-down 0.6s ease-out;
+  }
+
+  .flame-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--pf-accent);
+    animation: flicker 3s infinite ease-in-out;
+  }
+
+  :global([data-theme="dark"]) .flame-icon {
+    filter: drop-shadow(0 0 8px rgba(255, 140, 0, 0.6));
+  }
+
+  .program-name-top {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--pf-text);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  :global([data-theme="dark"]) .program-name-top {
+    text-shadow: 0 0 15px var(--pf-accent-a40);
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--pf-text);
+    margin: 0 0 2rem 0;
+    letter-spacing: -0.02em;
+    animation: fade-in-left 1s ease-out;
+  }
+
+  /* .gradient-text provided by prometheus-theme.css */
+  .gradient-text {
+    font-style: italic;
+  }
+
+  .hero-description {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--pf-text-secondary);
+    max-width: 700px;
+    margin-bottom: 1.5rem;
+    animation: fade-in-left 1.2s ease-out;
+  }
+
+  /* Snapshot Widget Styles */
+  .snapshot-widget {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    animation: fade-in-up 1.6s ease-out;
+  }
+
+  .snapshot-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--pf-card-bg);
+    border: 1px solid var(--pf-card-border);
+    padding: 0.6rem 1.2rem;
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: default;
+  }
+
+  .snapshot-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--pf-accent-a30);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .snapshot-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--pf-text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .snapshot-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--pf-text);
+    white-space: nowrap;
+  }
+
+  .snapshot-value.highlight {
+    color: var(--pf-accent);
+  }
+
+  /* Animations */
+  @keyframes pulse {
+    0% {
+      opacity: 0.6;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+    100% {
+      opacity: 0.6;
+      transform: scale(0.8);
+    }
+  }
+
+  @keyframes pulse-glow {
+    from {
+      transform: scale(0.9);
+      opacity: 0.5;
+    }
+    to {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fade-in-down {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes flicker {
+    0%,
+    100% {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+    70% {
+      opacity: 0.9;
+      transform: scale(0.95);
+    }
+  }
+
+  /* Embers Animation */
+  .embers-container {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .ember {
+    position: absolute;
+    bottom: -10%;
+    left: var(--left);
+    width: var(--size);
+    height: var(--size);
+    background: var(--pf-accent);
+    border-radius: 50%;
+    filter: blur(1px);
+    opacity: 0;
+    animation: pf-rise 5s linear infinite;
+    animation-delay: var(--delay);
+  }
+
+  /* @keyframes rise → pf-rise provided by prometheus-theme.css */
+
+  /* Mobile Responsiveness */
+  @media (max-width: 1024px) {
+    .hero-main-layout {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-text-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-description {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .prometheus-hero-container {
+      min-height: auto;
+      padding-top: 2rem;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+    }
+
+    .snapshot-widget {
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .snapshot-item {
+      width: calc(50% - 0.5rem);
+      min-width: 160px;
+      padding: 0.75rem;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.25rem;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .snapshot-item {
+      width: 100%;
+    }
+  }
+</style>

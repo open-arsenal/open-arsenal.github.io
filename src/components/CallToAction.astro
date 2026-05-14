@@ -1,0 +1,228 @@
+---
+interface Props {
+  titleStart: string;
+  titleHighlight?: string;
+  titleEnd?: string;
+  description: string;
+  buttonText: string;
+  buttonDisabled?: boolean;
+  showEmbers?: boolean;
+}
+
+const {
+  titleStart,
+  titleHighlight,
+  titleEnd = "",
+  description,
+  buttonText,
+  buttonDisabled = false,
+  showEmbers = false,
+} = Astro.props;
+---
+
+<div class="cta-card">
+  <div class="cta-content">
+    <h2 class="cta-title">
+      {titleStart}
+      {titleHighlight && <span class="text-highlight">{titleHighlight}</span>}
+      {titleEnd && ` ${titleEnd}`}
+    </h2>
+    <p class="cta-description" set:html={description} />
+    <div class="cta-actions">
+      <div class={buttonDisabled ? "btn-disabled" : "btn-primary"}>
+        {buttonText}
+        <slot name="button-icon" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Visual Elements -->
+  {showEmbers && (
+    <>
+      <div class="cta-glow"></div>
+      <div class="cta-embers">
+        {
+          Array.from({ length: 8 }).map((_, i) => (
+            <div
+              class={`cta-ember ember-${i}`}
+              style={`--delay: ${Math.random() * 4}s; --left: ${Math.random() * 100}%; --bottom: ${Math.random() * 100}%; --size: ${Math.random() * 3 + 1}px;`}
+            />
+          ))
+        }
+      </div>
+    </>
+  )}
+</div>
+
+<style>
+  .cta-card {
+    background: var(--pf-card-bg, var(--card-bg, rgba(22, 27, 34, 0.6)));
+    border: 1px solid var(--pf-card-border, var(--card-border, rgba(48, 54, 61, 0.6)));
+    border-radius: 24px;
+    padding: 4rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  [data-theme="light"] .cta-card {
+    background: white;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .cta-content {
+    position: relative;
+    z-index: 10;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    color: var(--pf-text, var(--text-main, #fff));
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .text-highlight {
+    color: var(--pf-accent, var(--accent, #ff8c00));
+  }
+
+  .cta-description {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--pf-text-secondary, var(--text-muted, #ccc));
+    margin-bottom: 2.5rem;
+  }
+
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--pf-accent, var(--accent, #ff8c00));
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 20px rgba(255, 140, 0, 0.3);
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(255, 140, 0, 0.5);
+    background: var(--pf-accent-warm, var(--accent-hover, #ff9900));
+  }
+
+  .btn-disabled {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--pf-card-bg, rgba(0, 0, 0, 0.2));
+    color: var(--pf-text-faint, rgba(255, 255, 255, 0.4));
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    border: 1px dashed var(--pf-card-border, rgba(255, 255, 255, 0.2));
+    cursor: not-allowed;
+  }
+
+  [data-theme="light"] .btn-disabled {
+    color: #000000;
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    border-style: solid;
+  }
+
+  /* Visual Decorations */
+  .cta-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(
+      circle,
+      rgba(255, 140, 0, 0.1) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .cta-embers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .cta-ember {
+    position: absolute;
+    bottom: var(--bottom);
+    left: var(--left);
+    width: var(--size);
+    height: var(--size);
+    background: var(--pf-accent, #ff8c00);
+    border-radius: 50%;
+    filter: blur(1px);
+    opacity: 0;
+    animation: pf-drift 5s linear infinite;
+    animation-delay: var(--delay);
+  }
+
+  @keyframes pf-drift {
+    0% {
+      opacity: 0;
+      transform: translateY(0) scale(1);
+    }
+    20% {
+      opacity: 0.8;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-100px) scale(0.5);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cta-card {
+      padding: 3rem 1.5rem;
+    }
+
+    .cta-title {
+      font-size: 2.25rem;
+    }
+
+    .cta-description {
+      font-size: 1.05rem;
+    }
+
+    .btn-primary, .btn-disabled {
+      width: 100%;
+      justify-content: center;
+      padding: 0.875rem 1.5rem;
+      font-size: 1rem;
+    }
+  }
+</style>

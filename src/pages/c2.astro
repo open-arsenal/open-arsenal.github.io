@@ -1,0 +1,46 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getImagePath, getAssetPath } from "../utils/paths";
+import { getEntry, render } from "astro:content";
+import C2Backdrop from "../components/graphics/C2Backdrop.astro";
+import PageBanner from "../components/PageBanner.astro";
+import BannerAction from "../components/BannerAction.astro";
+
+const entry = await getEntry("architecture", "c2");
+if (!entry) return Astro.redirect(getAssetPath("/404"));
+const { Content } = await render(entry);
+const { title, subtitle, github_link, gitlab_link } = entry.data;
+
+const imagePath = getImagePath("c2-new.png");
+---
+
+<Layout title={title}>
+  <PageBanner
+    title={title}
+    subtitle={subtitle}
+    imagePath={imagePath}
+  >
+    <C2Backdrop slot="backdrop" />
+    {gitlab_link && (
+      <BannerAction
+        slot="actions"
+        type="gitlab"
+        url={gitlab_link}
+      />
+    )}
+    {github_link && (
+      <BannerAction
+        slot="actions"
+        type="github"
+        url={github_link}
+      />
+    )}
+  </PageBanner>
+
+  <div class="content-body page-content-wrapper">
+    <div class="interleaved-sections">
+      <Content />
+    </div>
+  </div>
+</Layout>
+

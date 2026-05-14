@@ -1,0 +1,175 @@
+---
+/**
+ * Hero.astro
+ * The main high-fidelity entry point for the homepage.
+ * Features a cinematic background effect and premium typography.
+ */
+import { Image } from "astro:assets";
+import { getImagePath } from "../utils/paths";
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  imagePath?: string;
+}
+
+const { title, subtitle, imagePath: rawImagePath } = Astro.props;
+const imagePath = getImagePath(rawImagePath);
+---
+
+
+<section class="hero-container">
+  {imagePath && (
+    <div
+      class="hero-bg-image"
+      style={`background-image: url('${imagePath}');`}
+    >
+    </div>
+  )}
+  <div class="hero-overlay"></div>
+  <div class="hero-glow-layer"></div>
+
+  {imagePath && (
+    <Image 
+      src={imagePath} 
+      alt="" 
+      class="hero-image-asset" 
+      width={1000} 
+      height={1000} 
+      loading="eager"
+    />
+  )}
+
+  <div class="hero-content">
+    <h1 class="hero-title">{title}</h1>
+    {subtitle && <p class="hero-subtitle">{subtitle}</p>}
+    <slot name="actions" />
+  </div>
+</section>
+
+<style>
+  .hero-container {
+    position: relative;
+    padding: 1rem 2rem 0.75rem 2rem;
+    text-align: center;
+    overflow: hidden;
+    background: var(--bg-color);
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .hero-bg-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(12px);
+    opacity: 0.2;
+    transform: scale(1.1);
+    z-index: 0;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 20%, var(--bg-color) 100%);
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .hero-image-asset {
+    position: absolute;
+    right: -5vw;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 45vw;
+    max-height: 550px;
+    width: auto;
+    opacity: 0.65;
+    mask-image: linear-gradient(to right, transparent, black 60%);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 60%);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  :global([data-theme="light"]) .hero-container {
+    background: #ffffff;
+  }
+
+  :global([data-theme="light"]) .hero-overlay {
+    background: radial-gradient(circle at center, transparent 20%, #ffffff 100%);
+  }
+
+  :global([data-theme="light"]) .hero-bg-image {
+    opacity: 0.12;
+  }
+
+  :global([data-theme="light"]) .hero-image-asset {
+    opacity: 0.4;
+  }
+
+  .hero-glow-layer {
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle at center, rgba(88, 166, 255, 0.1) 0%, rgba(88, 166, 255, 0.05) 30%, transparent 70%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  :global([data-theme="light"]) .hero-glow-layer {
+    opacity: 0.3;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 850;
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+    color: var(--text-heading);
+    letter-spacing: -0.04em;
+    background: var(--hero-title-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-subtitle {
+    font-size: 1.5rem;
+    line-height: 1.5;
+    max-width: 800px;
+    margin-inline: auto;
+    color: var(--text-main);
+    font-weight: 450;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 1150px) {
+    .hero-container {
+      padding: 4rem 1.5rem 2.5rem 1.5rem;
+    }
+    
+    .hero-bg-image {
+      filter: blur(10px);
+      opacity: 0.18;
+    }
+
+    .hero-image-asset {
+      right: 50%;
+      transform: translate(50%, -50%);
+      height: 80vw;
+      opacity: 0.14;
+      filter: blur(1.5px);
+      mask-image: radial-gradient(circle, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle, black 30%, transparent 80%);
+    }
+  }
+</style>

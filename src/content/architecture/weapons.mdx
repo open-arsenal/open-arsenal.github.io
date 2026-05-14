@@ -1,0 +1,76 @@
+---
+title: Weapons
+subtitle: Weapon Open Architectures and Standards
+---
+import NoticeBanner from "../../components/NoticeBanner.astro";
+import SectionCard from "../../components/SectionCard.astro";
+
+<SectionCard id="wosa">
+  <div class="section-intro">
+    <h2>Weapon Open System Architecture (WOSA)</h2>
+
+    <p>The **Weapon Open System Architecture (WOSA)** is the premier government-owned architecture for next-generation smart weapons. It defines the high-level roadmap and design guidance to ensure that mission-critical armament systems are truly modular, vendor-agnostic, and rapidly upgradable at the speed of software.</p>
+
+    <p>WOSA serves as the overarching integrator for the weapons ecosystem, providing the framework within which specific interface standards like <a href="#uai">UAI</a> and <a href="#cfwi">CFWI</a> operate. By defining clear abstractions between the guidance software, airframe, and sensor payloads, WOSA enables a "Plug-and-Play" model for modern lethality.</p>
+
+    <p class="nya-note">The WOSA standard is not available at this time. Please check back for updates.</p>
+  </div>
+
+  <div class="subsection" id="overview">
+    <h3>Overview</h3>
+    <p>At its core, WOSA defines a reference architecture that emphasizes loose coupling, standardized data exchanges, and hierarchical compliance. Key elements include:</p>
+    <ul class="pillar-list">
+      <li><strong>Weapon Packages</strong> — Composed of guidance systems, propulsion, payloads, and seekers</li>
+      <li><strong>Generic High-Level Interfaces</strong> — Standardized via the WOSA messaging and data model</li>
+      <li><strong>Rapid Integration</strong> — Drastically reducing the time and cost required to field new munitions on existing platforms</li>
+    </ul>
+  </div>
+
+  <div class="subsection" id="why-wosa">
+    <h3>Why WOSA?</h3>
+    <p class="subsection-intro">WOSA is designed to accelerate lethality modernization while reducing lifecycle costs across the weapons enterprise.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Enhanced Lethality</h3>
+        <p>Rapid technological refreshes keep pace with evolving threats.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Reduced Lifecycle Costs</h3>
+        <p>Modular design lowers sustainment and acquisition expenses.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Fosters Innovation</h3>
+        <p>A non-proprietary architecture empowers a diverse vendor marketplace.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection" id="standards">
+    <h3>Interface Standards</h3>
+    <p class="subsection-intro">WOSA coordinates two key interface standards that define the physical and logical connection between platforms and weapons.</p>
+
+    <div class="standards-grid">
+      <div class="standard-card" id="uai">
+        <h3>Universal Armament Interface (UAI)</h3>
+        <p>The **Universal Armament Interface (UAI)** standard remains the cornerstone of weapon-to-platform digital handshakes. Primarily designed for **air-to-ground** use cases, it establishes a common, non-proprietary interface to enable the integration of smart munitions across various Air Force and Navy aircraft.</p>
+        <p>UAI eliminates the need for unique platform-to-weapon integration cycles, drastically reducing the cost and schedule for fielding new lethality.</p>
+        <p class="nya-note">The UAI standard is not available at this time. Please check back for updates.</p>
+      </div>
+
+      <div class="standard-card" id="cfwi">
+        <h3>Common Flexible Weapons Interface (CFWI)</h3>
+        <p>The **Common Flexible Weapons Interface (CFWI)** provides a modern, high-speed interface for highly modular munitions. Building on established protocols, it adds support for **air-to-air** capabilities to enable the full spectrum of modern aerial engagements.</p>
+        <p>While UAI handles the traditional digital integration of smart weapons, CFWI provides the flexible protocol layer needed for multi-effect munitions, sensor-equipped carriages, and rapid software-defined payload reconfigurations.</p>
+        <p class="nya-note">The CFWI standard is not available at this time. Please check back for updates.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection" id="community">
+    <h3>Community & Feedback</h3>
+    <NoticeBanner type="feedback" link="/feedback" linkText="Visit our Feedback Page">
+      WOSA is the primary framework for weapons modularity. Community input is vital to ensure our armament systems stay at the cutting edge. Please visit our feedback page to request participation in the WOSA standards committee.
+    </NoticeBanner>
+  </div>
+</SectionCard>

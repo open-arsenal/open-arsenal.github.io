@@ -1,0 +1,102 @@
+---
+import AlertTriangleIcon from "./graphics/AlertTriangleIcon.astro";
+import MessageSquareIcon from "./graphics/MessageSquareIcon.astro";
+import InfoIcon from "./graphics/InfoIcon.astro";
+
+interface Props {
+  type: 'deprecated' | 'feedback' | 'note';
+  message?: string;
+  link?: string;
+  linkText?: string;
+}
+
+const { type, message, link, linkText } = Astro.props;
+
+// Automatically prefix root-relative links with the BASE_URL
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const formattedLink = link?.startsWith('/') && !link.startsWith(base) 
+  ? `${base}${link}` 
+  : link;
+
+// Component-specific styling and icons
+const configs = {
+  deprecated: {
+    class: "deprecated-banner",
+    icon: AlertTriangleIcon,
+    prefix: "Note:"
+  },
+  feedback: {
+    class: "feedback-banner",
+    icon: MessageSquareIcon,
+    prefix: "Feedback:"
+  },
+  note: {
+    class: "note-banner", // Placeholder for other styles
+    icon: InfoIcon,
+    prefix: "Info:"
+  }
+};
+
+const config = configs[type];
+const Icon = config.icon;
+---
+
+<div class={config.class}>
+  <Icon />
+  <span>
+    <strong>{config.prefix}</strong> 
+    {message || <slot />}
+    {link && <a href={formattedLink} class="banner-link">{linkText || "Learn more"}</a>}
+  </span>
+</div>
+
+<style>
+  .banner-link {
+    color: inherit;
+    text-decoration: underline;
+    font-weight: 700;
+    margin-left: 0.25rem;
+  }
+
+  .deprecated-banner {
+    background: rgba(216, 142, 0, 0.05);
+    border: 1px solid rgba(216, 142, 0, 0.2);
+    color: #ffb83d;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    margin: 1.5rem 0 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+    backdrop-filter: blur(8px);
+  }
+
+  .deprecated-banner svg {
+    flex-shrink: 0;
+    color: #ffb83d;
+  }
+
+  .feedback-banner {
+    background: rgba(46, 160, 67, 0.05);
+    border: 1px solid rgba(46, 160, 67, 0.2);
+    color: #3fb950;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    margin: 1.5rem 0 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+    backdrop-filter: blur(8px);
+  }
+
+  .feedback-banner svg {
+    flex-shrink: 0;
+    color: #3fb950;
+  }
+</style>

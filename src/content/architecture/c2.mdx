@@ -1,0 +1,85 @@
+---
+title: Command & Control (C2)
+subtitle: Open Architectures and Standards
+github_link: "https://github.com/open-arsenal/uci"
+gitlab_link: "https://gitlab.com/open-arsenal/uci"
+---
+import NoticeBanner from "../../components/NoticeBanner.astro";
+import UciDiagram from "../../components/graphics/UciDiagram.astro";
+import SectionCard from "../../components/SectionCard.astro";
+
+<SectionCard id="uci">
+  <div class="section-intro">
+    <h2>Universal Command & Control Interface (UCI)</h2>
+
+    <p>The **Universal Command and Control (C2) Interface (UCI)** standard provides a common message definition for performing mission operations and enables C2 coordination across sensors, vehicles, data products, and software components.</p>
+
+    <p>This site focuses exclusively on the technical standard and documentation. Example "hello world" software implementation code is forthcoming.</p>
+  </div>
+
+  <div class="subsection" id="overview">
+    <div class="pillar">
+      <div class="pillar-content">
+        <h3>Overview</h3>
+        <p>
+          The UCI standard defines a messaging architecture that enables interoperable, mission‑level command and control across multi‑domain systems — air, land, sea, space, and cyberspace.  It includes:
+        </p>
+        <ul class="pillar-list">
+          <li><strong>Message definitions</strong> via the UCI Schema</li>
+          <li><strong>Interaction patterns</strong> via the Normalized Interface Specification</li>
+          <li><strong>Schema design rules</strong> via the Schema Style & Design Specification</li>
+          <li><strong>Compliance expectations</strong> for adopting programs</li>
+        </ul>
+        <p>
+          The UCI standard supports both command/control messages and situational awareness/data messages.  It is intentionally technology‑agnostic — allowing programs to adopt modern technologies without breaking interoperability.
+        </p>
+      </div>
+      <div class="pillar-graphic">
+        <UciDiagram />
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection" id="why-uci">
+    <h3>Why UCI?</h3>
+    <p class="subsection-intro">
+      The UCI standard is designed to support the need for rapid, interoperable, multi‑domain mission execution.
+    </p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Interoperability Across Platforms</h3>
+        <p>UCI enables seamless data exchange across heterogeneous systems.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Modularity & Flexibility</h3>
+        <p>Programs can adopt only the messages they need using Message Sets and Program Schemas.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Technology Independence</h3>
+        <p>UCI avoids locking programs into specific encodings or transports.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Modern Mission Needs</h3>
+        <p>Multi‑domain operations, machine‑to‑machine C2, situational awareness, and secure messaging.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Reduced Integration Risk</h3>
+        <p>Common message definitions reduce ambiguity and integration cost.</p>
+      </div>
+    </div>
+
+    <p class="living-standard-note">
+      UCI is a "living standard," evolving to meet mission needs while ensuring backward compatibility where possible—making it a future-proof foundation for mission-critical systems.
+    </p>
+  </div>
+
+  <div class="subsection" id="resources">
+    <h3>Related Standards</h3>
+    <p>The UCI standard is leveraged by a variety of open architectures for <a href="../platforms/">Platforms</a>, <a href="../autonomy/">Autonomy</a>, <a href="../weapons/">Weapons</a>, and <a href="../terrestrial/">Terrestrial</a> applications.</p>
+
+    <NoticeBanner type="feedback" link="/feedback" linkText="Visit our Feedback Page">
+      UCI is a living standard, and community input is vital. To submit feedback, change requests, or identified gaps, please visit our feedback page.
+    </NoticeBanner>
+  </div>
+</SectionCard>

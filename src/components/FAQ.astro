@@ -1,0 +1,113 @@
+---
+/**
+ * FAQ.astro
+ * A generic FAQ section component that uses the Accordion, with support for theming.
+ */
+import Accordion from "./Accordion.astro";
+
+import type { FaqItem as FAQItem } from "../types";
+
+interface Props {
+  items: FAQItem[];
+  title?: string;
+  subtitle?: string;
+  id?: string;
+  accentColor?: string;
+  theme?: "standard" | "prometheus";
+}
+
+const { 
+  items, 
+  title = "Frequently Asked Questions", 
+  subtitle, 
+  id = "faq",
+  accentColor,
+  theme = "standard"
+} = Astro.props;
+
+const effectiveAccent = accentColor || (theme === "prometheus" ? "var(--pf-accent)" : "var(--accent)");
+const accordionItems = items.map(item => ({ title: item.q, content: item.a }));
+---
+
+<section 
+  class={`faq-section theme-${theme}`} 
+  id={id} 
+  style={`--faq-accent: ${effectiveAccent}`}
+>
+  <div class="container">
+    <div class="section-header-centered">
+      <h2 class="h2-large">
+        <slot name="title">
+          {theme === "prometheus" ? (
+            <>
+              <span class="gradient-text">FREQUENTLY ASKED</span> QUESTIONS
+            </>
+          ) : (
+            title
+          )}
+        </slot>
+      </h2>
+      {subtitle && <p class="subtitle">{subtitle}</p>}
+    </div>
+
+    <div class="faq-container">
+      <Accordion items={accordionItems} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    padding: 6rem 0;
+    background: transparent;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Prometheus Theme Background Override */
+  .theme-prometheus {
+    padding: 1.5rem 0 2rem 0;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      var(--pf-accent-a05, rgba(255, 140, 0, 0.05)) 100%
+    );
+  }
+
+  .section-header-centered {
+    text-align: center;
+    margin-bottom: 4rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .theme-prometheus .section-header-centered {
+    margin-bottom: 1rem;
+  }
+
+  .h2-large {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+    color: var(--text-heading);
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+  }
+
+  .theme-prometheus .subtitle {
+    color: var(--pf-text-secondary, var(--text-muted));
+  }
+
+  .faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+</style>
+

@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import FeatureRow from "../components/FeatureRow.astro";
+import Hero from "../components/Hero.astro";
+import PrometheusPromo from "../components/PrometheusPromo.astro";
+import SectionDivider from "../components/SectionDivider.astro";
+
+const title = "Mission Systems Architectures";
+const subtitle = "Standards to accelerate fielding software-defined mission systems for the Department of War, international, dual-use, and enthusiast communities.";
+
+import { architectureSections } from "../data/navigation";
+import { getImagePath } from "../utils/paths";
+---
+
+<Layout title={title} description={subtitle}>
+  <Hero 
+    title={title} 
+    subtitle={subtitle} 
+    imagePath={getImagePath("ASE-logo-color1.svg")}
+  />
+
+  <div class="features-container container">
+    <FeatureRow features={architectureSections} />
+  </div>
+
+  <SectionDivider />
+
+  <PrometheusPromo />
+</Layout>
+
+<style>
+  .features-container {
+    margin-bottom: 0;
+  }
+</style>

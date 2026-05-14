@@ -1,0 +1,24 @@
+---
+import Layout from "../layouts/Layout.astro";
+import FeedbackContent, { frontmatter } from "../content/feedback.mdx";
+import FeedbackBackdrop from "../components/graphics/FeedbackBackdrop.astro";
+import PageBanner from "../components/PageBanner.astro";
+import Card from "../components/Card.astro";
+---
+
+<Layout title={frontmatter.title}>
+  <PageBanner 
+    title={frontmatter.title} 
+    subtitle={frontmatter.subtitle}
+  >
+    <FeedbackBackdrop slot="backdrop" />
+  </PageBanner>
+
+  <div class="page-content-wrapper">
+    <Card noHover className="content-body">
+      <div class="page-content">
+        <FeedbackContent />
+      </div>
+    </Card>
+  </div>
+</Layout>

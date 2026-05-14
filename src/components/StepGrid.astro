@@ -1,0 +1,156 @@
+---
+/**
+ * StepGrid.astro
+ * A generic grid of numbered steps or features.
+ */
+
+import type { ParticipantStep as Step } from "../types";
+
+interface Props {
+  steps: Step[];
+  title?: string;
+  intro?: string;
+  accentColor?: string;
+}
+
+const { 
+  steps, 
+  title, 
+  intro, 
+  accentColor = "var(--accent)" 
+} = Astro.props;
+---
+
+<section class="steps-section" style={`--steps-accent: ${accentColor}`}>
+  <div class="container">
+    <div class="steps-header">
+      {title && <h2 class="steps-title">{title}</h2>}
+      {intro && (
+        <div class="steps-intro">
+          <p>{intro}</p>
+        </div>
+      )}
+    </div>
+
+    <div class="steps-grid">
+      {
+        steps.map((step) => (
+          <div class="step-card">
+            <h3 class="step-title">
+              <span class="step-number">{step.number}</span>
+              {step.title}
+            </h3>
+            <p class="step-description" set:html={step.description} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .steps-section {
+    padding: 6rem 0;
+    position: relative;
+    z-index: 10;
+  }
+
+  .steps-header {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: flex-start;
+    margin-bottom: 4rem;
+  }
+
+  .steps-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--text-heading);
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .steps-intro {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .step-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    backdrop-filter: blur(12px);
+  }
+
+  .step-card:hover {
+    border-color: var(--steps-accent);
+    background: color-mix(in srgb, var(--steps-accent), transparent 95%);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 950;
+    font-size: 1.4rem;
+    margin-right: 1rem;
+    padding: 0.25rem 0.85rem;
+    background: var(--steps-accent);
+    border: 1px solid color-mix(in srgb, var(--steps-accent), #fff 30%);
+    border-radius: 12px;
+    vertical-align: middle;
+    box-shadow: 0 0 20px color-mix(in srgb, var(--steps-accent), transparent 60%);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+
+  .step-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text-heading);
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+  }
+
+  .step-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .steps-header {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .steps-title {
+      font-size: 2.75rem;
+    }
+
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

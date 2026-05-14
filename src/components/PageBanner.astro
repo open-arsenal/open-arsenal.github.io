@@ -1,0 +1,198 @@
+---
+import { Image } from "astro:assets";
+import { getImagePath } from "../utils/paths";
+
+interface Props {
+  title: string;
+  subtitle: string;
+  imagePath?: string;
+}
+
+const { title, subtitle, imagePath: rawImagePath } = Astro.props;
+const imagePath = getImagePath(rawImagePath);
+---
+
+
+<section class="banner-container">
+  {imagePath && (
+    <div
+      class="banner-bg-image"
+      style={`background-image: url('${imagePath}');`}
+    >
+    </div>
+  )}
+  <div class="banner-overlay"></div>
+
+  <slot name="backdrop" />
+
+  {imagePath && (
+    <Image
+      src={imagePath}
+      alt=""
+      class="banner-image-asset"
+      width={1000}
+      height={1000}
+      loading="eager"
+    />
+  )}
+
+  <div class="banner-content">
+    <h1 class="banner-title">{title}</h1>
+    <p class="banner-subtitle">{subtitle}</p>
+    <div class="banner-actions">
+      <slot name="actions" />
+    </div>
+  </div>
+
+  <slot name="navigation" />
+</section>
+
+<style is:global>
+  .banner-container {
+    position: relative;
+    width: 100%;
+    border-radius: 0;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+    text-align: left;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--glass-shadow);
+    background: var(--banner-bg-radial);
+  }
+
+  .banner-bg-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: left center;
+    filter: blur(12px);
+    opacity: 0.3;
+    transform: scale(1.1);
+    z-index: 0;
+  }
+
+  .banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--banner-overlay);
+    z-index: 1;
+  }
+
+  .banner-side-graphic {
+    position: absolute;
+    right: -5%;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 140%;
+    width: auto;
+    opacity: 0.8;
+    mask-image: linear-gradient(to right, transparent, black 50%);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 50%);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .banner-svg-backdrop {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 120%;
+    width: auto;
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 20px rgba(88, 166, 255, 0.4));
+  }
+
+  .banner-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.25rem 4rem 0.5rem 4rem;
+  }
+
+  .banner-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .banner-title {
+    color: var(--text-heading);
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+    text-shadow: var(--banner-title-shadow);
+  }
+
+  .banner-subtitle {
+    color: var(--accent);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0;
+    text-shadow: var(--banner-subtitle-shadow);
+  }
+
+  .banner-image-asset {
+    position: absolute;
+    right: -5%;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 160%;
+    width: auto;
+    opacity: 0.9;
+    mask-image: linear-gradient(to right, transparent, black 40%);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 40%);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  @media (max-width: 1150px) {
+    .banner-container {
+      padding: 3rem 1.5rem;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .banner-content {
+      width: 100%;
+    }
+
+    .banner-actions {
+      justify-content: center;
+    }
+
+    .banner-title {
+      font-size: 2.5rem;
+    }
+
+    .banner-side-graphic {
+      display: none;
+    }
+
+    .banner-image-asset {
+      display: none;
+    }
+
+    .banner-svg-backdrop {
+      display: none;
+    }
+
+    .banner-bg-image {
+      filter: blur(2px);
+      opacity: 0.5;
+    }
+  }
+</style>

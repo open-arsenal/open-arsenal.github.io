@@ -1,0 +1,74 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getImagePath, getAssetPath } from "../utils/paths";
+import { getEntry, render } from "astro:content";
+import PlatformsBackdrop from "../components/graphics/PlatformsBackdrop.astro";
+import PageBanner from "../components/PageBanner.astro";
+import BannerAction from "../components/BannerAction.astro";
+import PageToc from "../components/PageToc.astro";
+
+const entry = await getEntry("architecture", "platforms");
+if (!entry) return Astro.redirect(getAssetPath("/404"));
+const { Content } = await render(entry);
+const { title, subtitle, github_link, gitlab_link} = entry.data;
+
+const imagePath = getImagePath("platforms-new.png");
+
+const tocLinks = [
+  { href: "#ams-gra", label: "AMS GRA" },
+  { href: "#legacy", label: "Historical Standards" },
+];
+---
+
+<Layout title={title}>
+  <PageBanner
+    title={title}
+    subtitle={subtitle}
+    imagePath={imagePath}
+  >
+    <PlatformsBackdrop slot="backdrop" />
+    {gitlab_link && (
+      <BannerAction
+        slot="actions"
+        type="gitlab"
+        url={gitlab_link}
+      />
+    )}
+    {github_link && (
+      <BannerAction
+        slot="actions"
+        type="github"
+        url={github_link}
+      />
+    )}
+  </PageBanner>
+
+  <PageToc links={tocLinks} />
+
+  <div class="content-body page-content-wrapper">
+    <div class="interleaved-sections">
+      <Content />
+    </div>
+  </div>
+</Layout>
+
+
+<style>
+  /*
+   * Override InfoRow container styles when nested inside the section-intro area.
+   * InfoRow normally renders as a standalone card, but here it serves as
+   * the intro prose block inside the section-card glassmorphic container.
+   */
+  .interleaved-sections :global(.section-intro .info-row-container) {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .interleaved-sections :global(.section-intro .info-row-container::after) {
+    display: none;
+  }
+</style>

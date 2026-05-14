@@ -1,0 +1,33 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getImagePath, getAssetPath } from "../utils/paths";
+import { getEntry, render } from "astro:content";
+import TerrestrialBackdrop from "../components/graphics/TerrestrialBackdrop.astro";
+import PageBanner from "../components/PageBanner.astro";
+import BannerAction from "../components/BannerAction.astro";
+
+const entry = await getEntry("architecture", "terrestrial");
+if (!entry) return Astro.redirect(getAssetPath("/404"));
+const { Content } = await render(entry);
+const { title, subtitle } = entry.data;
+
+const imagePath = getImagePath("terrestrial-new.png");
+---
+
+<Layout title={title}>
+  <PageBanner 
+    title={title} 
+    subtitle={subtitle} 
+    imagePath={imagePath}
+  >
+    <TerrestrialBackdrop slot="backdrop" />
+    <BannerAction slot="actions" type="gitlab" status="January 2027" />
+    <BannerAction slot="actions" type="github" status="January 2027" />
+  </PageBanner>
+
+  <div class="content-body page-content-wrapper">
+    <div class="interleaved-sections">
+      <Content />
+    </div>
+  </div>
+</Layout>

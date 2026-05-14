@@ -1,0 +1,266 @@
+---
+interface Props {
+  links: { href: string; label: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<nav class="toc-container" id="tocContainer">
+  <button class="toc-mobile-trigger" id="tocTrigger">
+    <span class="trigger-prefix">SECTION:</span>
+    <span class="active-section-name" id="activeSection">{links[0]?.label || "OVERVIEW"}</span>
+    <svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </button>
+  <ul class="page-toc" id="pageToc">
+    {links.map(link => (
+      <li><a href={link.href}>{link.label}</a></li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  const tocContainer = document.getElementById('tocContainer');
+  const tocTrigger = document.getElementById('tocTrigger');
+  const activeSectionLabel = document.getElementById('activeSection');
+  const tocLinks = document.querySelectorAll('.page-toc a');
+
+  // Toggle dropdown
+  tocTrigger?.addEventListener('click', () => {
+    tocContainer?.classList.toggle('is-open');
+  });
+
+  // Close dropdown when a link is clicked
+  tocLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      tocContainer?.classList.remove('is-open');
+      if (activeSectionLabel) {
+        activeSectionLabel.textContent = (e.currentTarget as HTMLElement).textContent;
+      }
+    });
+  });
+
+  // Close on click outside
+  document.addEventListener('click', (e) => {
+    if (!tocContainer?.contains(e.target as Node)) {
+      tocContainer?.classList.remove('is-open');
+    }
+  });
+
+  // Intersection Observer for Scroll Tracking
+  const observerOptions = {
+    rootMargin: '-10% 0px -80% 0px', // Triggers when section is near top of viewport
+    threshold: 0
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        const correspondingLink = document.querySelector(`.page-toc a[href="#${id}"]`);
+        
+        if (correspondingLink && activeSectionLabel) {
+          // Update the header label
+          activeSectionLabel.textContent = correspondingLink.textContent;
+          
+          // Update active state in the TOC list
+          tocLinks.forEach(l => l.classList.remove('active'));
+          correspondingLink.classList.add('active');
+        }
+      }
+    });
+  }, observerOptions);
+
+  // Observe all elements that have IDs targeted by the TOC
+  tocLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href?.startsWith('#')) {
+      const target = document.getElementById(href.substring(1));
+      if (target) observer.observe(target);
+    }
+  });
+</script>
+
+<style>
+  .toc-container {
+    position: sticky;
+    top: 0; /* Overridden dynamically by JS to match exact header height */
+    z-index: 90;
+    width: 100%;
+    background: var(--toc-bg);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .toc-mobile-trigger {
+    display: none;
+    width: 100%;
+    padding: 0.35rem 1.5rem;
+    background: transparent;
+    border: none;
+    color: var(--text-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    line-height: 1;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .trigger-prefix {
+    color: var(--accent);
+    margin-right: 0.5rem;
+  }
+
+  .chevron-icon {
+    transition: transform 0.3s ease;
+    color: var(--text-muted);
+  }
+
+  .toc-container.is-open .chevron-icon {
+    transform: rotate(180deg);
+  }
+
+  @media (max-width: 768px) {
+    .toc-mobile-trigger {
+      display: flex;
+    }
+  }
+
+  .page-toc {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    width: 100%;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (max-width: 768px) {
+    .page-toc {
+      display: none;
+      flex-direction: column;
+      background: var(--dropdown-bg);
+      border-top: 1px solid var(--card-border);
+      max-height: 0;
+      opacity: 0;
+    }
+
+    .toc-container.is-open .page-toc {
+      display: flex;
+      max-height: 400px;
+      opacity: 1;
+      padding: 0.5rem 0;
+    }
+  }
+
+  .page-toc li {
+    flex: 1;
+    max-width: 400px;
+    border-right: 1px solid var(--card-border);
+  }
+
+  @media (max-width: 768px) {
+    .page-toc li {
+      max-width: none;
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .page-toc li:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .page-toc li:last-child {
+    border-right: none;
+  }
+
+  .page-toc a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 1rem;
+    color: var(--text-main);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.7rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    position: relative;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .page-toc a {
+      padding: 0.6rem 1.5rem;
+      justify-content: flex-start;
+      text-align: left;
+      font-size: 0.75rem;
+    }
+    
+    .page-toc a:hover {
+      background: rgba(88, 166, 255, 0.08);
+      color: var(--accent);
+      padding-left: 2rem;
+    }
+  }
+
+  .page-toc a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.2s ease;
+  }
+
+  .page-toc a:hover::after {
+    transform: scaleY(1);
+  }
+
+  @media (max-width: 768px) {
+    .page-toc a::after {
+      left: 0;
+      top: 0;
+      width: 3px;
+      height: 100%;
+      transform: scaleX(0);
+    }
+    
+    .page-toc a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .page-toc a.active {
+      background: rgba(88, 166, 255, 0.08);
+      color: var(--accent);
+      padding-left: 2rem;
+    }
+    
+    .page-toc a.active::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Active State for Desktop & Shared */
+  .page-toc a.active {
+    color: var(--accent);
+  }
+
+  .page-toc a.active::after {
+    transform: scaleY(1);
+  }
+</style>

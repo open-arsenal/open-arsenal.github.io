@@ -1,0 +1,25 @@
+---
+/**
+ * PillarGrid.astro
+ * A layout component for displaying mission pillars or similar content in a responsive grid.
+ */
+---
+<div class="pillar-grid">
+  <slot />
+</div>
+
+<style>
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  /* Optional: Adjust for smaller screens */
+  @media (max-width: 600px) {
+    .pillar-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

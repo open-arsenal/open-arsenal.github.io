@@ -1,0 +1,174 @@
+/* ═══════════════════════════════════════════════════════════════
+   Prometheus Flame — Shared Theme
+   Imported by prometheus-flame.astro to provide design tokens
+   and reusable utility classes across all PF components.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Design Tokens ─── */
+:root {
+  --pf-accent: #ff8c00;
+  --pf-accent-hot: #ff4500;
+  --pf-accent-warm: #ff9900;
+
+  /* Pre-computed alpha variants for borders, backgrounds, glows */
+  /* Dynamic alpha variants using color-mix for modern theme management */
+  --pf-accent-a04: color-mix(in srgb, var(--pf-accent), transparent 96%);
+  --pf-accent-a05: color-mix(in srgb, var(--pf-accent), transparent 95%);
+  --pf-accent-a06: color-mix(in srgb, var(--pf-accent), transparent 94%);
+  --pf-accent-a08: color-mix(in srgb, var(--pf-accent), transparent 92%);
+  --pf-accent-a10: color-mix(in srgb, var(--pf-accent), transparent 90%);
+  --pf-accent-a12: color-mix(in srgb, var(--pf-accent), transparent 88%);
+  --pf-accent-a15: color-mix(in srgb, var(--pf-accent), transparent 85%);
+  --pf-accent-a20: color-mix(in srgb, var(--pf-accent), transparent 80%);
+  --pf-accent-a25: color-mix(in srgb, var(--pf-accent), transparent 75%);
+  --pf-accent-a30: color-mix(in srgb, var(--pf-accent), transparent 70%);
+  --pf-accent-a40: color-mix(in srgb, var(--pf-accent), transparent 60%);
+  --pf-accent-a50: color-mix(in srgb, var(--pf-accent), transparent 50%);
+
+  /* Text colors */
+  --pf-text: #fff;
+  --pf-text-secondary: rgba(255, 255, 255, 0.8);
+  --pf-text-muted: rgba(255, 255, 255, 0.6);
+  --pf-text-faint: rgba(255, 255, 255, 0.4);
+
+  /* Surfaces */
+  --pf-card-bg: rgba(255, 255, 255, 0.03);
+  --pf-card-border: rgba(255, 255, 255, 0.08);
+  --pf-card-hover-bg: rgba(255, 255, 255, 0.05);
+
+  /* Gradient */
+  --pf-gradient: linear-gradient(90deg, var(--pf-accent), var(--pf-accent-hot));
+
+  /* Legacy alias — some components currently reference this name */
+  --prometheus-accent: var(--pf-accent);
+}
+
+[data-theme="light"] {
+  --pf-text: #000000;
+  --pf-text-secondary: #1a1a1a;
+  --pf-text-muted: #4b5563;
+  --pf-text-faint: #64748b;
+
+  --pf-accent: #ea580c; /* Vibrant, highly saturated orange that remains legible */
+  --pf-accent-hot: #c2410c;
+
+  --pf-card-bg: rgba(0, 0, 0, 0.04);
+  --pf-card-border: rgba(0, 0, 0, 0.1);
+  --pf-card-hover-bg: rgba(0, 0, 0, 0.06);
+}
+
+
+/* ─── Shared Utility: Gradient Text ─── 
+   Used across Hero, Hooks, FAQ, GetStarted */
+.gradient-text {
+  background: var(--pf-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Shared Utility: Highlight Text ───
+   Used by PrometheusPromo and PrometheusGetStarted */
+.text-highlight {
+  background: var(--pf-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 15px var(--pf-accent-a40));
+}
+
+
+/* ─── Shared Utility: Inline Links ───
+   Themed links inside PF content. Previously duplicated as
+   :global(.inline-link) in FAQ, GetStarted, and Timeline. */
+.inline-link {
+  color: var(--pf-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--pf-accent-a50);
+  text-underline-offset: 4px;
+  transition: all 0.3s ease;
+}
+
+.inline-link:hover {
+  color: var(--pf-text);
+  text-decoration-color: var(--pf-accent);
+}
+
+
+/* ─── Shared Utility: Section Layout ───
+   Moved from prometheus-flame.astro's <style is:global> block */
+.section-padding {
+  padding: 6rem 0;
+}
+
+.section-margin {
+  margin: 6rem 0;
+}
+
+.section-header-centered {
+  text-align: center;
+  margin-bottom: 4rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.h2-large {
+  font-size: 3rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+
+/* ─── Shared Animation: Ember Drift ───
+   Used by PrometheusPromo and PrometheusGetStarted */
+@keyframes pf-drift {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-100px) translateX(50px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ─── Shared Animation: Ember Rise ───
+   Used by PrometheusHero */
+@keyframes pf-rise {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ─── Shared Animation: Pulse ───
+   Used by PrometheusPromo */
+@keyframes pf-pulse {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.6;
+    box-shadow: 0 0 5px var(--pf-accent);
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+    box-shadow: 0 0 15px var(--pf-accent);
+  }
+}

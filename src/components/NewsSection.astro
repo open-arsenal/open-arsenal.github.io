@@ -1,0 +1,102 @@
+---
+import ArticleCard from "./ArticleCard.astro";
+import newsArticles from "../data/news.json";
+
+interface Props {
+  category: string;
+  title?: string;
+  subtitle?: string;
+}
+
+const { 
+  category, 
+  title = "In Action", 
+  subtitle = "Recent milestones and coverage from the field" 
+} = Astro.props;
+
+const filteredArticles = newsArticles.filter(article => 
+  article.category === category || (Array.isArray(article.category) && article.category.includes(category))
+);
+---
+
+{filteredArticles.length > 0 && (
+  <div class="news-section">
+    <div class="news-section__header">
+      <h2 class="news-section__title">📰 {title}</h2>
+      <p class="news-section__subtitle">
+        {subtitle}
+      </p>
+    </div>
+    <div class="news-grid">
+      {
+        filteredArticles.map((article) => (
+          <ArticleCard
+            title={article.title}
+            url={article.url}
+            date={article.date}
+            periodical={article.periodical}
+            periodicalUrl={article.periodicalUrl}
+            imageUrl={article.imageUrl}
+            imageAlt={article.imageAlt}
+            summary={article.summary}
+            tags={article.tags}
+          />
+        ))
+      }
+    </div>
+    <p class="news-disclaimer">
+      ⚠️ Listing these articles does not imply that the Department of the Air
+      Force endorses any of the listed commercial products or organizations.
+    </p>
+  </div>
+)}
+
+<style>
+  .news-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem 0.5rem;
+  }
+
+  .news-section__header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .news-section__title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-heading);
+    margin: 0 0 0.5rem 0;
+  }
+
+  .news-section__subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .news-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .news-disclaimer {
+    margin-top: 2.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--subsection-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+</style>

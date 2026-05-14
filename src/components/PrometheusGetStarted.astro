@@ -1,0 +1,34 @@
+---
+// src/components/PrometheusGetStarted.astro
+import ClockIcon from "./graphics/ClockIcon.astro";
+import CallToAction from "./CallToAction.astro";
+import { getStartedContent } from "../data/prometheus";
+---
+
+<section class="get-started-section" id="get-started">
+  <div class="container">
+    <CallToAction
+      titleStart={getStartedContent.titleStart}
+      titleHighlight={getStartedContent.titleHighlight}
+      description={getStartedContent.description}
+      buttonText={getStartedContent.buttonText}
+      buttonDisabled={true}
+      showEmbers={true}
+    >
+      <ClockIcon class="btn-icon" slot="button-icon" />
+    </CallToAction>
+  </div>
+</section>
+
+<style>
+  .get-started-section {
+    padding: 2rem 0 0 0;
+    position: relative;
+    z-index: 20;
+  }
+  
+  /* Required for the slotted icon hover effect since the styles are scoped */
+  :global(.btn-icon) {
+    transition: transform 0.3s ease;
+  }
+</style>

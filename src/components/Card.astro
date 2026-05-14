@@ -1,0 +1,67 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'>, HTMLAttributes<'a'> {
+  noHover?: boolean;
+  className?: string;
+  href?: string;
+}
+
+const { noHover = false, className = "", href, ...rest } = Astro.props;
+const Element = href ? 'a' : 'div';
+---
+
+<Element 
+  href={href} 
+  class={`card ${noHover ? 'no-hover' : ''} ${className}`}
+  {...rest}
+>
+  <slot />
+</Element>
+
+<style is:global>
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 2rem;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--glass-shadow);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 48px 0 rgba(88, 166, 255, 0.15);
+    border-color: rgba(88, 166, 255, 0.3);
+  }
+
+  .card.no-hover:hover {
+    transform: none;
+    box-shadow: var(--glass-shadow);
+    border-color: var(--card-border);
+  }
+
+  .card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--card-border);
+  }
+
+  .card h3 {
+    font-size: 1.5rem;
+    color: var(--text-heading);
+  }
+
+  .card p {
+    color: var(--text-muted);
+    flex-grow: 1;
+    margin-bottom: 1.5rem;
+  }
+</style>

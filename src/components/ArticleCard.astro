@@ -1,0 +1,275 @@
+---
+import ExternalLinkIcon from "./graphics/ExternalLinkIcon.astro";
+import ArrowUpRightIcon from "./graphics/ArrowUpRightIcon.astro";
+import { getImagePath } from "../utils/paths";
+
+interface Props {
+  title: string;
+  url: string;
+  date: string;
+  periodical: string;
+  periodicalUrl?: string;
+  imageUrl: string;
+  imageAlt: string;
+  summary: string[];
+  tags?: string[];
+}
+
+const {
+  title,
+  url,
+  date,
+  periodical,
+  periodicalUrl,
+  imageUrl: rawImageUrl,
+  imageAlt,
+  summary,
+  tags = [],
+} = Astro.props;
+
+const imageUrl = getImagePath(rawImageUrl);
+---
+
+
+<article class="article-card">
+  <a href={url} target="_blank" rel="noopener noreferrer" class="article-card__image-link">
+    <div class="article-card__image-wrapper">
+      <img
+        src={imageUrl}
+        alt={imageAlt}
+        class="article-card__image"
+        loading="lazy"
+      />
+      <div class="article-card__image-overlay">
+        <ExternalLinkIcon />
+        Read Article
+      </div>
+    </div>
+  </a>
+
+  <div class="article-card__body">
+    <div class="article-card__meta">
+      <span class="article-card__periodical">
+        {periodicalUrl
+          ? <a href={periodicalUrl} target="_blank" rel="noopener noreferrer">{periodical}</a>
+          : periodical
+        }
+      </span>
+      <span class="article-card__dot">·</span>
+      <time class="article-card__date">{date}</time>
+    </div>
+
+    <h4 class="article-card__title">
+      <a href={url} target="_blank" rel="noopener noreferrer">{title}</a>
+    </h4>
+
+    <ul class="article-card__summary">
+      {summary.map((point) => (
+        <li>{point}</li>
+      ))}
+    </ul>
+
+    {tags.length > 0 && (
+      <div class="article-card__tags">
+        {tags.map((tag) => <span class="article-card__tag">{tag}</span>)}
+      </div>
+    )}
+
+    <a href={url} target="_blank" rel="noopener noreferrer" class="article-card__cta">
+      Read Full Article
+      <ArrowUpRightIcon />
+    </a>
+  </div>
+</article>
+
+<style>
+  .article-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .article-card:hover {
+    border-color: rgba(88, 166, 255, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(88, 166, 255, 0.1);
+  }
+
+  .article-card__image-link {
+    display: block;
+    text-decoration: none;
+  }
+
+  .article-card__image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--bg-color);
+  }
+
+  .article-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, filter 0.3s ease;
+    filter: brightness(0.9) saturate(1.1);
+  }
+
+  .article-card:hover .article-card__image {
+    transform: scale(1.05);
+    filter: brightness(0.7) saturate(1.2);
+  }
+
+  .article-card__image-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--text-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: rgba(88, 166, 255, 0.15);
+    backdrop-filter: blur(4px);
+  }
+
+  .article-card:hover .article-card__image-overlay {
+    opacity: 1;
+  }
+
+  .article-card__body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.875rem;
+  }
+
+  .article-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .article-card__periodical a,
+  .article-card__periodical {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .article-card__periodical a:hover {
+    opacity: 0.8;
+  }
+
+  .article-card__dot {
+    opacity: 0.4;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .article-card__date {
+    color: var(--text-muted);
+  }
+
+  .article-card__title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-heading);
+  }
+
+  .article-card__title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .article-card__title a:hover {
+    color: var(--accent);
+  }
+
+  .article-card__summary {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+  }
+
+  .article-card__summary li {
+    font-size: 0.875rem;
+    color: var(--text-main);
+    line-height: 1.55;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .article-card__summary li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .article-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .article-card__tag {
+    background: rgba(88, 166, 255, 0.08);
+    border: 1px solid rgba(88, 166, 255, 0.15);
+    color: var(--accent);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .article-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    transition: gap 0.2s ease, opacity 0.2s ease;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .article-card__cta:hover {
+    gap: 0.6rem;
+    opacity: 0.8;
+  }
+</style>

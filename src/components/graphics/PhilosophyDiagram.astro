@@ -1,0 +1,54 @@
+---
+---
+<div class="graphic-container">
+  <svg viewBox="0 0 400 300" class="graphic-svg">
+    <!-- Software Layer -->
+    <rect x="50" y="50" width="100" height="60" rx="8" fill="var(--accent-alpha)" stroke="var(--accent)" stroke-width="2"></rect>
+    <text x="100" y="85" text-anchor="middle" fill="var(--text-heading)" font-size="16" font-weight="600">App A</text>
+
+    <rect x="160" y="50" width="100" height="60" rx="8" fill="var(--accent-alpha)" stroke="var(--accent)" stroke-width="2"></rect>
+    <text x="210" y="85" text-anchor="middle" fill="var(--text-heading)" font-size="16" font-weight="600">App B</text>
+
+    <rect x="270" y="50" width="80" height="60" rx="8" fill="var(--accent-alpha)" stroke="var(--accent)" stroke-width="2"></rect>
+    <text x="310" y="85" text-anchor="middle" fill="var(--text-heading)" font-size="16" font-weight="600">App C</text>
+
+    <!-- Middle Abstraction Layer -->
+    <rect x="40" y="130" width="320" height="40" rx="20" fill="var(--accent)" fill-opacity="0.8"></rect>
+    <text x="200" y="158" text-anchor="middle" fill="var(--bg-color)" font-size="18" font-weight="900" text-transform="uppercase" letter-spacing="4">API</text>
+
+    <!-- Hardware Layer -->
+    <rect x="50" y="190" width="300" height="60" rx="4" fill="var(--accent-alpha)" stroke="var(--card-border)" stroke-width="1"></rect>
+    <text x="200" y="225" text-anchor="middle" fill="var(--text-muted)" font-size="16" font-weight="600">Hardware</text>
+
+    <!-- Connections -->
+    <line x1="100" y1="110" x2="100" y2="130" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4,4"></line>
+    <line x1="210" y1="110" x2="210" y2="130" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4,4"></line>
+    <line x1="310" y1="110" x2="310" y2="130" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4,4"></line>
+
+    <line x1="100" y1="170" x2="100" y2="190" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4,4"></line>
+    <line x1="200" y1="170" x2="200" y2="190" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4,4"></line>
+    <line x1="300" y1="170" x2="300" y2="190" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4,4"></line>
+  </svg>
+</div>
+
+<style>
+  .graphic-container {
+    width: 100%;
+    height: 320px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--diagram-bg);
+    border: 1px solid var(--card-border);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--diagram-shadow);
+  }
+  .graphic-svg {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    max-height: 100%;
+  }
+</style>

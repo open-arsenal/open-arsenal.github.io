@@ -1,0 +1,260 @@
+---
+/**
+ * InfoRow.astro
+ * A row component for pairing prose with a graphic or diagram.
+ * Supports image swapping (left/right) for content flow.
+ * Now supports a full-width title that spans across both columns.
+ */
+interface Props {
+  title?: string;
+  reverse?: boolean;
+  id?: string;
+  standalone?: boolean;
+}
+
+const { title, reverse = false, id, standalone = false } = Astro.props as Props;
+---
+
+<div id={id} class={`info-row-container ${reverse ? "reverse-flow" : ""} ${standalone ? "standalone-mode" : ""}`}>
+  <div class="info-title-area">
+    {title ? <h2>{title}</h2> : <slot name="title" />}
+  </div>
+
+  <div class="info-content-split">
+    <div class="info-text-side">
+      <div class="prose-content">
+        <slot />
+      </div>
+    </div>
+
+    <div class="info-graphic-side">
+      <div class="graphic-stage">
+        <slot name="graphic" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .info-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .info-section {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (min-width: 769px) {
+    .info-section.reverse-layout .info-text-container {
+      order: 2;
+    }
+
+    .info-section.reverse-layout > :not(.info-text-container) {
+      order: 1;
+    }
+  }
+
+  .info-text-container {
+    width: 100%;
+  }
+
+  .info-header {
+    color: var(--text-heading);
+    margin-top: 0;
+    border-bottom: none;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .info-header.full-width-header {
+    text-align: left;
+  }
+
+  .info-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  .info-list {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .info-list li {
+    margin-bottom: 0.5rem;
+  }
+</style>
+
+<style>
+  .info-row-container {
+    margin-bottom: 6rem;
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--glass-shadow);
+    transition: all 0.4s ease;
+  }
+
+  .info-row-container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(88, 166, 255, 0.3) 0%, transparent 50%, rgba(88, 166, 255, 0.1) 100%);
+    -webkit-mask: linear-gradient(var(--bg-color) 0 0) content-box, linear-gradient(var(--bg-color) 0 0);
+    mask: linear-gradient(var(--bg-color) 0 0) content-box, linear-gradient(var(--bg-color) 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .info-row-container:hover {
+    border-color: var(--accent-color-alpha);
+    box-shadow: var(--glass-shadow-hover);
+  }
+
+  .info-title-area {
+    width: 100%;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 1.5rem;
+  }
+
+  .info-title-area :global(h2) {
+    margin: 0;
+    font-size: 2.75rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: var(--text-heading);
+    background: var(--hero-title-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .info-content-split {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .standalone-mode .info-content-split {
+    display: block;
+  }
+
+  .reverse-flow .info-content-split {
+    flex-direction: row-reverse;
+  }
+
+  .info-text-side {
+    flex: 1.2;
+    min-width: 0;
+  }
+
+  .standalone-mode .info-text-side {
+    width: 100%;
+  }
+
+  .prose-content {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  /* Reduce margin after components like NoticeBanner when they are at the end of prose */
+  .prose-content > :global(*:last-child) {
+    margin-bottom: 0;
+  }
+
+  .prose-content :global(strong) {
+    color: var(--text-heading);
+    font-weight: 600;
+  }
+
+  .info-graphic-side {
+    flex: 1.8; /* Give image significantly more room */
+    display: flex;
+    align-items: center;
+  }
+
+  .standalone-mode .info-graphic-side {
+    display: none;
+  }
+
+  .graphic-stage {
+    flex: 1;
+    background: var(--subsection-bg);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--pillar-graphic-border);
+    min-height: 250px;
+  }
+
+  /* Enhanced graphic presentation */
+  .graphic-stage :global(svg),
+  .graphic-stage :global(img) {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.5));
+  }
+
+  @media (max-width: 1200px) {
+    .info-row-container {
+      padding: 2rem;
+    }
+    .info-title-area :global(h2) {
+      font-size: 2.25rem;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .info-row-container {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .info-content-split,
+    .reverse-flow .info-content-split {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .info-text-side,
+    .info-graphic-side {
+      width: 100%;
+    }
+
+    .graphic-stage {
+      padding: 1rem;
+      min-height: auto;
+    }
+
+    .prose-content {
+      text-align: left;
+      font-size: 1.1rem;
+    }
+
+    .info-title-area {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+    }
+  }
+</style>

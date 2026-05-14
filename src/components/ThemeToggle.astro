@@ -1,0 +1,99 @@
+---
+import SunIcon from "./SunIcon.astro";
+import MoonIcon from "./MoonIcon.astro";
+---
+
+<button
+  id="theme-toggle"
+  class="theme-toggle"
+  aria-label="Toggle theme"
+  title="Toggle Dark/Light Mode"
+>
+  <div class="icon-wrapper dark-icon">
+    <MoonIcon />
+  </div>
+  <div class="icon-wrapper light-icon">
+    <SunIcon />
+  </div>
+  <span class="toggle-text">Mode</span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(8px);
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(88, 166, 255, 0.15);
+  }
+
+  .icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Theme specific icon visibility */
+  :global([data-theme="light"]) .dark-icon {
+    display: none;
+  }
+  :global([data-theme="light"]) .light-icon {
+    display: flex;
+  }
+
+  :global([data-theme="dark"]) .dark-icon,
+  :global(:not([data-theme])) .dark-icon {
+    display: flex;
+  }
+  :global([data-theme="dark"]) .light-icon,
+  :global(:not([data-theme])) .light-icon {
+    display: none;
+  }
+
+  .toggle-text {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+</style>
+
+<script>
+  const themeToggle = document.getElementById("theme-toggle");
+  
+  const getTheme = (): string => {
+    if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
+      return localStorage.getItem("theme") || "dark";
+    }
+    return "dark"; // Default to dark mode
+  };
+
+  const setTheme = (theme: string) => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  };
+
+  // Set initial theme
+  const initialTheme = getTheme();
+  setTheme(initialTheme);
+
+  themeToggle?.addEventListener("click", () => {
+    const currentTheme = document.documentElement.getAttribute("data-theme");
+    const nextTheme = (currentTheme === "light") ? "dark" : "light";
+    setTheme(nextTheme);
+  });
+</script>

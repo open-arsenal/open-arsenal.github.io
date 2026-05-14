@@ -1,0 +1,18 @@
+---
+import { getImagePath } from "../../utils/paths";
+
+interface Props {
+  size?: number | string;
+  class?: string;
+}
+const { size = 50, class: className } = Astro.props;
+---
+
+<img 
+  src={getImagePath("logo-metallic.png")} 
+  alt="Mission Systems Architectures Logo" 
+  width={size} 
+  height={size} 
+  class={className}
+  style="display: block; border: none !important; border-radius: 0 !important; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));"
+/>

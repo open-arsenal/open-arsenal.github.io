@@ -1,0 +1,65 @@
+---
+/**
+ * SectionDivider.astro
+ * A high-fidelity divider with an optional motto text.
+ */
+interface Props {
+  motto?: string;
+  className?: string;
+}
+
+const { motto = "Open by Design • Agile by Default", className = "" } = Astro.props;
+---
+
+<div class={`section-divider with-motto ${className}`}>
+  <span class="section-divider-text">{motto}</span>
+</div>
+
+<style>
+  .section-divider.with-motto {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    margin: 2.5rem 0;
+  }
+
+  .section-divider.with-motto::before,
+  .section-divider.with-motto::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to left, var(--card-border), transparent);
+  }
+
+  .section-divider.with-motto::after {
+    background: linear-gradient(to right, var(--card-border), transparent);
+  }
+
+  .section-divider-text {
+    padding: 0 2.5rem;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.4em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    opacity: 0.5;
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+  }
+
+  .section-divider.with-motto:hover .section-divider-text {
+    opacity: 1;
+    color: var(--accent);
+  }
+
+  @media (max-width: 768px) {
+    .section-divider-text {
+      padding: 0 1rem;
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+    }
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getImagePath, getAssetPath } from "../utils/paths";
+import { getEntry, render } from "astro:content";
+import WeaponsBackdrop from "../components/graphics/WeaponsBackdrop.astro";
+import PageBanner from "../components/PageBanner.astro";
+import BannerAction from "../components/BannerAction.astro";
+import PageToc from "../components/PageToc.astro";
+
+const entry = await getEntry("architecture", "weapons");
+if (!entry) return Astro.redirect(getAssetPath("/404"));
+const { Content } = await render(entry);
+const { title, subtitle } = entry.data;
+
+const imagePath = getImagePath("weapons-new.png");
+
+const tocLinks = [
+  { href: "#wosa", label: "WOSA" },
+  { href: "#uai", label: "UAI" },
+  { href: "#cfwi", label: "CFWI" },
+];
+---
+
+<Layout title={title}>
+  <PageBanner 
+    title={title} 
+    subtitle={subtitle} 
+    imagePath={imagePath}
+  >
+    <WeaponsBackdrop slot="backdrop" />
+    <BannerAction slot="actions" type="gitlab" status="TBD" />
+    <BannerAction slot="actions" type="github" status="TBD" />
+  </PageBanner>
+
+  <PageToc links={tocLinks} />
+
+  <div class="content-body page-content-wrapper">
+    <div class="interleaved-sections">
+      <Content />
+    </div>
+  </div>
+</Layout>
+
