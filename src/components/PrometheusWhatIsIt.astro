@@ -14,7 +14,10 @@ const iconMap = {
 <section id="what-is-it" class="what-is-it-section">
   <div class="container">
     <div class="section-header">
-      <h2>{whatIsItIntro.titleStart} <span>{whatIsItIntro.titleHighlight}</span> {whatIsItIntro.titleEnd}</h2>
+      <h2>
+        {whatIsItIntro.titleStart} <span>{whatIsItIntro.titleHighlight}</span>{" "}
+        {whatIsItIntro.titleEnd}
+      </h2>
       <p class="elevator-pitch">{whatIsItIntro.pitch}</p>
     </div>
 
@@ -162,14 +165,14 @@ const iconMap = {
     color: var(--pf-text-secondary);
   }
 
-  .text-link {
+  :global(.text-link) {
     color: var(--pf-accent);
     text-decoration: none;
     border-bottom: 1px solid rgba(255, 140, 0, 0.3);
     transition: all 0.2s ease;
   }
 
-  .text-link:hover {
+  :global(.text-link:hover) {
     color: #ffaa33;
     border-bottom-color: #ffaa33;
   }
@@ -178,9 +181,11 @@ const iconMap = {
     .section-header h2 {
       font-size: 2rem;
     }
+
     .elevator-pitch {
       font-size: 1.1rem;
     }
+
     .end-goal {
       padding: 2rem;
     }

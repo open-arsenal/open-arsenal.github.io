@@ -13,16 +13,16 @@ import PrometheusHooks from "../components/PrometheusHooks.astro";
 import PrometheusGetStarted from "../components/PrometheusGetStarted.astro";
 import SectionDivider from "../components/SectionDivider.astro";
 
-import { 
-  faqs, 
-  timelineTrials, 
-  participantsIntro, 
-  participantSteps 
+import {
+  faqs,
+  timelineTrials,
+  participantsIntro,
+  participantSteps,
 } from "../data/prometheus";
 
-const title = "Prometheus Flame";
+const title = "Prometheus Flame | Trial 1";
 const description =
-  "Accelerating the delivery of open, modular autonomy and mission systems through rapid fly-offs and standards-based competition.";
+  "Accelerating open-source, Modular Open Systems Approach (MOSA) mission systems and Government Reference Implementation (GRI) software through a dual-track Prize Competition and Prototype OTA.";
 
 const tocLinks = [
   { href: "#top", label: "OVERVIEW" },
@@ -34,10 +34,8 @@ const tocLinks = [
 ];
 ---
 
-
 <Layout title={title} description={description}>
   <PageToc links={tocLinks} />
-
 
   <PrometheusHero />
   <PrometheusNotice />
@@ -47,22 +45,20 @@ const tocLinks = [
   <PrometheusHooks />
 
   <!-- Program Timeline -->
-  <Timeline 
-    items={timelineTrials} 
+  <Timeline
+    items={timelineTrials}
     theme="prometheus"
-    title="Program Timeline" 
-    subtitle="A rapid path from solution to mission-ready capability."
+    title="Trial 1 Milestone Schedule"
+    subtitle="Key dates for PPA FA8694-27-S-3333 — from registration to Prize and Prototype OTA award."
     id="timeline"
   />
 
-
   <!-- FAQ Section -->
-  <FAQ 
-    items={faqs} 
+  <FAQ
+    items={faqs}
     theme="prometheus"
-    subtitle="Details on eligibility, evaluation, and participation in the Prometheus Flame challenge."
+    subtitle="Info on eligibility, evaluation gates, data rights, and funding for Prometheus Flame Trial 1."
   />
-
 
   <SectionDivider />
 
@@ -70,15 +66,13 @@ const tocLinks = [
   <PrometheusGetStarted />
 
   <!-- Participants Section -->
-  <StepGrid 
-    steps={participantSteps} 
-    title="PARTICIPANTS" 
+  <StepGrid
+    steps={participantSteps}
+    title="HOW TO PARTICIPATE"
     intro={participantsIntro}
     accentColor="var(--pf-accent)"
   />
-
 </Layout>
 
 <style>
 </style>
-

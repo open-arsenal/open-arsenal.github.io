@@ -12,7 +12,8 @@ import { getStartedContent } from "../data/prometheus";
       titleHighlight={getStartedContent.titleHighlight}
       description={getStartedContent.description}
       buttonText={getStartedContent.buttonText}
-      buttonDisabled={true}
+      buttonHref="mailto:AFLCMC.opensource.challenge@us.af.mil?subject=Prometheus%20Flame%20Trial%201%20(FA8694-27-S-3333)%20-%20Registration%20%26%20Step%201"
+      buttonDisabled={false}
       showEmbers={true}
     >
       <ClockIcon class="btn-icon" slot="button-icon" />
@@ -26,7 +27,7 @@ import { getStartedContent } from "../data/prometheus";
     position: relative;
     z-index: 20;
   }
-  
+
   /* Required for the slotted icon hover effect since the styles are scoped */
   :global(.btn-icon) {
     transition: transform 0.3s ease;

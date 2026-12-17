@@ -3,7 +3,6 @@
  * Timeline.astro
  * A generic vertical timeline component with support for multiple themes.
  */
-
 import type { TimelineTrial as TimelineItem } from "../types";
 
 interface Props {
@@ -15,32 +14,37 @@ interface Props {
   theme?: "standard" | "prometheus";
 }
 
-const { 
-  items, 
-  title, 
-  subtitle, 
+const {
+  items,
+  title,
+  subtitle,
   id,
   accentColor,
-  theme = "standard"
+  theme = "standard",
 } = Astro.props;
 
 // Use the provided accent color or fall back to theme defaults
-const defaultAccent = theme === "prometheus" ? "var(--pf-accent, #ff8c00)" : "var(--accent, #58a6ff)";
+const defaultAccent =
+  theme === "prometheus"
+    ? "var(--pf-accent, #ff8c00)"
+    : "var(--accent, #58a6ff)";
 const effectiveAccent = accentColor || defaultAccent;
 ---
 
-<section 
-  class={`timeline-section theme-${theme}`} 
-  id={id} 
+<section
+  class={`timeline-section theme-${theme}`}
+  id={id}
   style={`--timeline-accent: ${effectiveAccent}`}
 >
   <div class="container">
-    { (title || subtitle) && (
-      <div class="section-header">
-        {title && <h2 class="section-title">{title}</h2>}
-        {subtitle && <p class="section-subtitle">{subtitle}</p>}
-      </div>
-    )}
+    {
+      (title || subtitle) && (
+        <div class="section-header">
+          {title && <h2 class="section-title">{title}</h2>}
+          {subtitle && <p class="section-subtitle">{subtitle}</p>}
+        </div>
+      )
+    }
 
     <div class="timeline-container">
       <div class="timeline-line"></div>
@@ -48,7 +52,7 @@ const effectiveAccent = accentColor || defaultAccent;
       {
         items.map((item, index) => (
           <div
-            class={`timeline-item ${item.status || ''}`}
+            class={`timeline-item ${item.status || ""}`}
             style={`--index: ${index}`}
           >
             <!-- Date Side (Left) -->
@@ -65,8 +69,9 @@ const effectiveAccent = accentColor || defaultAccent;
             <div class="timeline-content glass-panel">
               <div class="trial-header">
                 <span class="mobile-date">{item.date}</span>
-                <h3 class="trial-title" set:html={item.title}></h3>
+                <h3 class="trial-title" set:html={item.title} />
               </div>
+
               <p class="trial-description">{item.description}</p>
 
               {item.outcomes && (
@@ -204,10 +209,11 @@ const effectiveAccent = accentColor || defaultAccent;
     font-size: 0.8rem;
     font-weight: 800;
     color: var(--timeline-accent);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
     text-align: right;
-    white-space: nowrap;
-    opacity: 0.8;
+    white-space: normal;
+    opacity: 0.85;
   }
 
   .mobile-date {
@@ -254,9 +260,15 @@ const effectiveAccent = accentColor || defaultAccent;
   }
 
   .theme-prometheus .timeline-item.highlight .timeline-content {
-    background: linear-gradient(135deg, var(--pf-accent-a08), rgba(255, 69, 0, 0.04));
+    background: linear-gradient(
+      135deg,
+      var(--pf-accent-a08),
+      rgba(255, 69, 0, 0.04)
+    );
     border-color: var(--pf-accent-a30);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1), 0 0 20px rgba(255, 140, 0, 0.05);
+    box-shadow:
+      0 10px 40px rgba(0, 0, 0, 0.1),
+      0 0 20px rgba(255, 140, 0, 0.05);
   }
 
   .timeline-item.highlight .trial-title {
@@ -346,7 +358,8 @@ const effectiveAccent = accentColor || defaultAccent;
     text-transform: uppercase;
     padding: 0.3rem 0.6rem;
     background: color-mix(in srgb, var(--timeline-accent), transparent 90%);
-    border: 1px solid color-mix(in srgb, var(--timeline-accent), transparent 80%);
+    border: 1px solid
+      color-mix(in srgb, var(--timeline-accent), transparent 80%);
     border-radius: 4px;
     color: var(--timeline-accent);
   }
@@ -364,7 +377,8 @@ const effectiveAccent = accentColor || defaultAccent;
     margin-top: 1.25rem;
     padding: 0.5rem 1rem;
     background: color-mix(in srgb, var(--timeline-accent), transparent 88%);
-    border: 1px solid color-mix(in srgb, var(--timeline-accent), transparent 70%);
+    border: 1px solid
+      color-mix(in srgb, var(--timeline-accent), transparent 70%);
     border-radius: 6px;
     color: var(--timeline-accent);
     font-size: 0.75rem;
@@ -392,23 +406,30 @@ const effectiveAccent = accentColor || defaultAccent;
   }
 
   @media (max-width: 768px) {
-    .timeline-line { display: none; }
+    .timeline-line {
+      display: none;
+    }
+
     .timeline-container {
       padding-left: 1rem;
       padding-right: 1rem;
-      border-left: 2px solid color-mix(in srgb, var(--timeline-accent), transparent 70%);
+      border-left: 2px solid
+        color-mix(in srgb, var(--timeline-accent), transparent 70%);
       margin-left: 1.5rem;
     }
+
     .theme-prometheus .timeline-container {
       border-left-color: var(--pf-accent-a30);
     }
+
     .timeline-item {
       display: block;
       position: relative;
       margin-bottom: 1.5rem;
     }
+
     .timeline-item::before {
-      content: '';
+      content: "";
       position: absolute;
       left: calc(-1rem - 6px);
       top: 1.25rem;
@@ -419,8 +440,22 @@ const effectiveAccent = accentColor || defaultAccent;
       border: 2px solid var(--timeline-accent);
       z-index: 2;
     }
-    .timeline-item.highlight::before { background: var(--timeline-accent); }
-    .date-side, .timeline-dot-wrapper { display: none; }
-    .mobile-date { display: block; font-size: 0.72rem; font-weight: 800; color: var(--timeline-accent); margin-bottom: 0.4rem; }
+
+    .timeline-item.highlight::before {
+      background: var(--timeline-accent);
+    }
+
+    .date-side,
+    .timeline-dot-wrapper {
+      display: none;
+    }
+
+    .mobile-date {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--timeline-accent);
+      margin-bottom: 0.4rem;
+    }
   }
 </style>

@@ -13,36 +13,38 @@ import { hookQuestions, hookPunchline } from "../data/prometheus";
         IS THIS <span class="gradient-text">FOR YOU</span>?
       </h2>
       <p class="subtitle">
-        Prometheus Flame is looking for elite developers, mission experts, and
-        bold innovators ready to shape the future of open-source mission systems
-        and autonomy.
+        Prometheus Flame Trial 1 invites U.S. commercial and academic
+        innovators—both Non-Traditional and Traditional defense contractors—to
+        build open-source, MOSA-compliant mission systems and GRI software.
       </p>
     </div>
 
     <div class="hooks-grid">
-      {hookQuestions.map((hook) => (
-        <div class="hook-card">
-          <div class="hook-icon">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              {hook.iconPaths.map((d) => (
-                <path
-                  d={d}
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              ))}
-            </svg>
+      {
+        hookQuestions.map((hook) => (
+          <div class="hook-card">
+            <div class="hook-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                {hook.iconPaths.map((d) => (
+                  <path
+                    d={d}
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                ))}
+              </svg>
+            </div>
+            <h3 class="hook-question">{hook.question}</h3>
+            <p class="hook-answer">{hook.answer}</p>
           </div>
-          <h3 class="hook-question">{hook.question}</h3>
-          <p class="hook-answer">{hook.answer}</p>
-        </div>
-      ))}
+        ))
+      }
     </div>
 
     <div class="final-hook">
